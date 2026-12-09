@@ -237,6 +237,7 @@ def processar_paginas():
     """
     Lê os arquivos Markdown da pasta 'content/pages', processa includes,
     converte para HTML e salva o resultado na pasta 'docs/pages'.
+    Arquivos .html já prontos são copiados sem alteração.
     Não retorna lista e nem gera índice global.
     """
     if not os.path.exists(PAGES_DIR):
@@ -248,6 +249,11 @@ def processar_paginas():
     template = jinja_env.get_template("report.html")
 
     for arquivo in os.listdir(PAGES_DIR):
+        # Páginas HTML prontas (documento completo): copiadas sem alteração
+        if arquivo.lower().endswith((".html", ".htm")):
+            shutil.copy2(os.path.join(PAGES_DIR, arquivo), os.path.join(destino_dir, arquivo))
+            continue
+
         if arquivo.endswith(".md"):
             caminho_md = os.path.join(PAGES_DIR, arquivo)
             nome_base = os.path.splitext(arquivo)[0]
