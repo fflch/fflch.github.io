@@ -1,24 +1,7 @@
 {
   "peso": 21,
   "titulo": "Drupal",
-  "estagiarios": [
-    {
-      "nome": "Anderson Lima dos Santos",
-      "ativo": true
-    },
-    {
-      "nome": "Camila Moraes de Lima",
-      "ativo": true
-    },
-    {
-      "nome": "Isaac Retiro Libera Martins",
-      "ativo": true
-    },
-    {
-      "nome": "João Victor Melo de Lima",
-      "ativo": true
-    }
-  ],
+  "estagiarios": [],
   "descricao": "dru001.html",
   "responsaveis": [
     "Augusto César Freire Santiago"

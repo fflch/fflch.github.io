@@ -22,7 +22,9 @@
 <p class="text-muted small mb-1 mt-3">Nesta página:</p>
 <ul>
     <li><a href="#por-pessoa">Organização das atividades por pessoa</a></li>
+{% if estagiarios_summary %}
     <li><a href="#por-estagiario">Estagiários(as)</a></li>
+{% endif %}
     <li><a href="#estrutura">Organização estrutural das atividades</a></li>
     <li><a href="#relatorios">Relatórios de gestão</a></li>
     <li><a href="#tutoriais">Tutoriais técnicos</a></li>
@@ -66,6 +68,7 @@
     </details>
 {% endfor %}
 
+{% if estagiarios_summary %}
 <br><hr><h2 id="por-estagiario"><u>Estagiários(as)</u></h2>
 {% for est in estagiarios_summary %}
     <details class="pessoa-box" id="est-{{ est.safe_id }}" data-group="pessoas">
@@ -93,6 +96,7 @@
     </table>
     </details>
 {% endfor %}
+{% endif %}
 
 <div id="estrutura" class="summary-box">
     <h1>Organização estrutural das atividades</h1>

@@ -5,11 +5,6 @@
   "responsaveis": [
     "Augusto César Freire Santiago"
   ],
-  "estagiarios": [
-    {
-      "nome": "Anderson Lima dos Santos",
-      "ativo": true
-    }
-  ],
+  "estagiarios": [],
   "descricao": "Instância Wordpress fflch/wordpress similar ao Drupal na FFLCH"
 }

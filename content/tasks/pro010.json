@@ -1,12 +1,7 @@
 {
   "peso": 20,
   "titulo": "Ansible",
-  "estagiarios": [
-    {
-      "nome": "Pedro Luis Borges de Souza Filho",
-      "ativo": true
-    }
-  ],
+  "estagiarios": [],
   "descricao": "pro010.html",
   "responsaveis": [
     "Ricardo Fontoura",

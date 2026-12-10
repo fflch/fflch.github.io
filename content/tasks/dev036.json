@@ -5,11 +5,6 @@
   "responsaveis": [
     "Thiago Gomes Veríssimo"
   ],
-  "estagiarios": [
-    {
-      "nome": "Pedro Luis Borges de Souza Filho",
-      "ativo": true
-    }
-  ],
+  "estagiarios": [],
   "descricao": "Faz o donwload de metadados de obras no servidor z39 da USP baseado numa lista de vocabulário"
 }
