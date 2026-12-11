@@ -1,0 +1,10 @@
+{
+  "status": true,
+  "peso": 1,
+  "titulo": "fflch/controleportarias",
+  "responsaveis": [
+    "Ricardo Fontoura"
+  ],
+  "estagiarios": [],
+  "descricao": "Controle de entrada e saída de equipamentos nas portarias da fflch"
+}
