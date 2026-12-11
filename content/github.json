@@ -3357,16 +3357,7 @@
           27
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "dev006",
-          "titulo": "uspdev/empresta",
-          "ativa": true,
-          "responsaveis": [
-            "Mônica Colacique"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "uspdev",
