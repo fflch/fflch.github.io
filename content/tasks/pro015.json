@@ -1,0 +1,10 @@
+{
+  "peso": 1,
+  "titulo": "fflch/playbooks-proaluno-fflch",
+  "estagiarios": [],
+  "descricao": "O projeto fflch/playbooks-proaluno-fflch aplica as configurações nas salas pró-aluno (testes em uspdev/playbooks-sandbox-proaluno). As atividades constantes relacionadas a este projeto são: \\bigskip\\begin{itemize} \\item Inserção das máquinas reais no inventário do Ansible e aplicação dos playbooks nelas; \\item Manter os playbooks atualizados com as versões mais recentes do Ansible e do Debian; \\end{itemize}",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

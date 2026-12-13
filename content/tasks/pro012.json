@@ -1,0 +1,10 @@
+{
+  "peso": 1,
+  "titulo": "fflch/ansible-role-fsecure",
+  "estagiarios": [],
+  "descricao": "O projeto fflch/ansible-role-fsecure faz o deploy do antivírus corporativo da USP (WithSecure). As atividades constantes relacionadas a este projeto são: \\bigskip\\begin{itemize} \\item Atualização da role para versões mais recentes do Ansible e do Debian; \\item Garantir que a role funcione com a versão mais recente do WithSecure; \\end{itemize}",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

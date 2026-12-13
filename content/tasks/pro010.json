@@ -1,12 +1,9 @@
 {
   "peso": 20,
-  "titulo": "Ansible",
+  "titulo": "fflch/provisioner",
   "estagiarios": [],
   "descricao": "pro010.html",
   "responsaveis": [
-    "Ricardo Fontoura",
-    "Augusto César Freire Santiago",
-    "Mônica Colacique",
     "Thiago Gomes Veríssimo"
   ],
   "status": true

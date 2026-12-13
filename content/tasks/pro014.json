@@ -1,0 +1,10 @@
+{
+  "peso": 1,
+  "titulo": "fflch/ansible-role-sambadc",
+  "estagiarios": [],
+  "descricao": "O projeto fflch/ansible-role-sambadc configura o Samba como Domain Controller. As atividades constantes relacionadas a este projeto são: \\bigskip\\begin{itemize} \\item Atualização da role para versões mais recentes do Ansible, do Debian e do Samba; \\end{itemize}",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}
