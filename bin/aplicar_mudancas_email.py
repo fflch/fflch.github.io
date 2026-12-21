@@ -71,8 +71,12 @@ def texto_do_email(caminho):
 
 
 def json_do_bloco(bruto):
-    """O app de e-mail pode quebrar a linha longa do JSON; tenta como veio e depois juntando as linhas."""
-    for t in (bruto, re.sub(r"\r?\n", "", bruto), re.sub(r"\s*\r?\n\s*", " ", bruto)):
+    """
+    O app de e-mail quebra a linha longa do JSON, e quebra nos espaços (o JSON compacto só tem espaço
+    dentro dos textos: "Thiago Gomes" vira "Thiago\nGomes"). Por isso junta as linhas com UM espaço
+    (sem duplicar se o espaço ficou no fim da linha); só se não der, junta sem espaço.
+    """
+    for t in (bruto, re.sub(r" ?\r?\n", " ", bruto), re.sub(r"\r?\n", "", bruto)):
         try:
             return json.loads(t)
         except json.JSONDecodeError:
