@@ -46,6 +46,7 @@ from fflch_common import (  # noqa: E402
     load_pessoas, email_de, enviar_email, perguntar_sim_nao, primeiro_nome, SITE_URL, aviso_comentarios,
     salvar_reuniao, oferecer_email_reuniao, data_reuniao_br, cancelar_reuniao,
     proximo_numero_issue, com_numero, rotulo_issue, diferencas_reuniao, atualizar_reuniao, CAMPOS_EDITAVEIS,
+    extrair_mudancas_do_texto,
 )
 
 
@@ -64,18 +65,21 @@ DOWNLOADS = os.path.expanduser("~/Downloads")
 
 def carregar(caminho):
     """
-    Lê o JSON. Aceita também o texto colado do e-mail "Enviar por e-mail" do acompanhamento:
-    o JSON fica entre a primeira "{" e a última "}" (resumo e linhas ===== são ignorados).
+    Lê o JSON. Aceita também o texto do e-mail "✉ Enviar por e-mail" salvo como arquivo: o bloco
+    "===== mudancas-....json =====" é lido e conferido (tamanho e CRC32) por extrair_mudancas_do_texto.
     """
-    with open(caminho, encoding="utf-8") as f:
+    with open(caminho, encoding="utf-8-sig") as f:
         texto = f.read()
     try:
         return json.loads(texto)
     except json.JSONDecodeError:
-        ini, fim = texto.find("{"), texto.rfind("}")
-        if ini < 0 or fim < ini:
+        blocos = extrair_mudancas_do_texto(texto)
+        if not blocos:
             raise
-        return json.loads(texto[ini:fim + 1])
+        nome, dados, erro = blocos[0]
+        if erro:
+            raise ValueError(f"{nome}: {erro}")
+        return dados
 
 
 def salvar(caminho, data):
@@ -232,7 +236,14 @@ def aplicar_reuniao(arquivo):
 
 def aplicar_arquivo(caminho_arquivo):
     """Aplica um arquivo de mudanças. Retorna "aplicado", "nada", "recusado" ou "invalido"."""
-    arquivo = carregar(caminho_arquivo)
+    try:
+        arquivo = carregar(caminho_arquivo)
+    except (OSError, ValueError) as e:  # JSONDecodeError é um ValueError
+        print(f"⚠ Não consegui ler este arquivo: {e}")
+        return "invalido"
+    if not isinstance(arquivo, dict):
+        print("⚠ Este arquivo não é um arquivo de mudanças.")
+        return "invalido"
     if arquivo.get("tipo") == "reuniao-nova":
         return aplicar_reuniao(arquivo)
     if arquivo.get("tipo") == "reuniao-cancelar":

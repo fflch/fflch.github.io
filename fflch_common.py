@@ -373,6 +373,75 @@ def github_da_tarefa(titulo):
     return f"https://github.com/{m.group(1)}/{m.group(2).rstrip('.')}" if m else ""
 
 
+# --- Mudanças enviadas por e-mail (botão "✉ Enviar por e-mail", assets/js/enviar-email.js) ---
+#
+#     ===== mudancas-2026-12-21-143205.json =====
+#     eyJ0aXBvIjoibXVkYW5jYXMtYWNvbXBhbmhhbWVudG8iLCJ2ZXJzYW8iOjEs...   (base64 do JSON em UTF-8)
+#     ===== fim bytes=1234 crc32=89abcdef =====
+#
+# O base64 só tem [A-Za-z0-9+/=]: tudo o mais que o app de e-mail tenha posto no meio (quebras de
+# linha, espaços, "> " de citação, tags) é descartado, e o tamanho + CRC32 garantem que o resultado é
+# exatamente o que a página gerou. Se não bater, o bloco é recusado (nunca se aplica dado alterado).
+# O formato antigo (JSON puro, terminado em "===== fim =====") ainda é aceito.
+# Entre as palavras das linhas ===== pode haver quebra de linha e "> " de citação (resposta/encaminhamento).
+BLOCO_MUDANCAS = re.compile(
+    r"=====[\s>]*(mudancas-[\w.-]+?\.json)[\s>]*=====(.*?)=====[\s>]*fim"
+    r"(?:[\s>]+bytes=(\d+)[\s>]+crc32=([0-9a-fA-F]{8}))?[\s>]*=====", re.S)
+
+
+def _json_antigo(bruto):
+    """Formato antigo (JSON puro): o app quebra a linha nos espaços, então junta com um espaço."""
+    for t in (bruto, re.sub(r" ?\r?\n", " ", bruto), re.sub(r"\r?\n", "", bruto)):
+        try:
+            return json.loads(t)
+        except json.JSONDecodeError:
+            continue
+    return None
+
+
+def extrair_mudancas_do_texto(texto):
+    """
+    Blocos de mudanças de um texto (corpo do e-mail ou e-mail salvo em arquivo).
+    Retorna [(nome, dados, erro)]: dados é o dict do arquivo (erro None) ou None (erro diz por quê).
+    Um mesmo arquivo repetido no texto (ex: citado numa resposta) aparece uma vez, a primeira válida.
+    """
+    import base64
+    import binascii
+    import zlib
+    achados = {}
+    for m in BLOCO_MUDANCAS.finditer(texto or ""):
+        nome, bruto, tamanho, crc = m.group(1), m.group(2), m.group(3), m.group(4)
+        dados, erro = None, None
+        if tamanho:
+            b64 = re.sub(r"[^A-Za-z0-9+/=]", "", bruto)
+            sem_igual = b64.replace("=", "")  # "=" perdido no meio (resto de quoted-printable)
+            conteudo, erro = None, "o bloco chegou corrompido (base64 inválido)"
+            for tentativa in (b64, sem_igual + "=" * (-len(sem_igual) % 4)):
+                try:
+                    c = base64.b64decode(tentativa, validate=True)
+                except (binascii.Error, ValueError):
+                    continue
+                if len(c) == int(tamanho) and format(zlib.crc32(c) & 0xFFFFFFFF, "08x") == crc.lower():
+                    conteudo, erro = c, None
+                    break
+                erro = ("o bloco chegou alterado (o CRC não confere)" if len(c) == int(tamanho)
+                        else f"o bloco chegou incompleto ou alterado ({len(c)} bytes em vez de {tamanho})")
+            if conteudo is not None:
+                try:
+                    dados = json.loads(conteudo.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    erro = "o conteúdo não é um JSON válido"
+        else:
+            dados = _json_antigo(bruto.strip())
+            if dados is None:
+                erro = "não consegui ler o JSON (formato antigo)"
+        if dados is not None and not (isinstance(dados, dict) and dados.get("tipo")):
+            dados, erro = None, "não é um arquivo de mudanças (sem o campo tipo)"
+        if nome not in achados or achados[nome][0] is None:
+            achados[nome] = (dados, erro)
+    return [(nome, dados, erro) for nome, (dados, erro) in achados.items()]
+
+
 def perguntar_sim_nao(msg, padrao=False):
     sufixo = "[S/n]" if padrao else "[s/N]"
     resp = input(f"{msg} {sufixo} ").strip().lower()

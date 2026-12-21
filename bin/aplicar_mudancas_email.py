@@ -6,9 +6,11 @@ Aplica as mudanças enviadas por e-mail pelas páginas de acompanhamento e de re
     python3 bin/aplicar_mudancas_email.py --maildir ~/.offlineimap/maildir/INBOX   # (é o padrão)
 
 Lê a caixa de entrada direto do Maildir sincronizado pelo offlineimap (o mesmo que o mutt usa),
-procura nos e-mails o JSON que fica entre as linhas "===== <arquivo>.json =====" e "===== fim ====="
-e grava em content/mudancas/<arquivo>.json (o mesmo nome que o "Baixar" daria). Arquivos que já estão
-na pasta ou que já foram aplicados (content/mudancas/aplicadas.json) não são gravados de novo.
+procura nos e-mails o bloco "===== <arquivo>.json =====" ... "===== fim bytes=... crc32=... ====="
+(ver fflch_common.extrair_mudancas_do_texto) ou um anexo mudancas-*.json / .txt, confere o tamanho e o
+CRC32 e grava em content/mudancas/<arquivo>.json (o mesmo nome que o "Baixar" daria). Um bloco que
+chegou alterado ou cortado é recusado e o e-mail fica na caixa. Arquivos que já estão na pasta ou que
+já foram aplicados (content/mudancas/aplicadas.json) não são gravados de novo.
 
 Depois chama o bin/aplicar_mudancas.py, que faz as mesmas perguntas de sempre: confirma o plano,
 trata conflitos e pergunta se dispara os e-mails (convocação, cancelamento, avisos de issues).
@@ -31,11 +33,10 @@ sys.path.insert(0, BASE_DIR)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import aplicar_mudancas  # noqa: E402  (mesmo diretório: reaproveita o fluxo e as perguntas)
-from fflch_common import perguntar_sim_nao  # noqa: E402
+from fflch_common import perguntar_sim_nao, extrair_mudancas_do_texto  # noqa: E402
 
 INBOX_PADRAO = os.path.expanduser("~/.offlineimap/maildir/INBOX")
-# "===== mudancas-....json =====" ... "===== fim =====" (o formato do assets/js/enviar-email.js)
-BLOCO = re.compile(r"=====\s*(mudancas-[\w.-]+?\.json)\s*=====\s*(.*?)\s*=====\s*fim\s*=====", re.S)
+ANEXO = re.compile(r"^(mudancas-[\w.-]+?)\.(json|txt)$")
 
 
 def emails_da_caixa(maildir):
@@ -48,40 +49,62 @@ def emails_da_caixa(maildir):
     return sorted(caminhos, key=lambda c: os.path.getmtime(c))
 
 
-def texto_do_email(caminho):
-    """(assunto, texto) do e-mail: a parte text/plain (ou o HTML sem as tags, se só houver HTML)."""
-    with open(caminho, "rb") as f:
-        msg = BytesParser(policy=policy.default).parse(f)
-    assunto = str(msg.get("subject", ""))
-    parte = msg.get_body(preferencelist=("plain", "html"))
-    if parte is None:
-        return assunto, ""
+def _texto_da_parte(parte):
+    """Texto de uma parte text/plain ou text/html ("" se não der para decodificar)."""
     try:
         texto = parte.get_content()
-    except (LookupError, ValueError):
-        return assunto, ""
+    except (LookupError, ValueError, KeyError):
+        return ""
+    if not isinstance(texto, str):
+        return ""
     if parte.get_content_type() == "text/html":
         texto = html.unescape(re.sub(r"<[^>]+>", "\n", texto))
     elif parte.get_param("format", "").lower() == "flowed":
-        # format=flowed: linha terminada em espaço continua na próxima (o JSON vem numa linha só);
-        # com DelSp=yes o espaço foi inserido pelo app e sai ao juntar
+        # format=flowed (só importa para o formato antigo; o base64 ignora espaços e quebras)
         junta = "" if parte.get_param("delsp", "").lower() == "yes" else " "
         texto = re.sub(r" \r?\n", junta, texto)
-    return assunto, texto
+    return texto
 
 
-def json_do_bloco(bruto):
+def blocos_do_email(caminho):
     """
-    O app de e-mail quebra a linha longa do JSON, e quebra nos espaços (o JSON compacto só tem espaço
-    dentro dos textos: "Thiago Gomes" vira "Thiago\nGomes"). Por isso junta as linhas com UM espaço
-    (sem duplicar se o espaço ficou no fim da linha); só se não der, junta sem espaço.
+    (assunto, [(nome, dados, erro)]) de um e-mail: os blocos do corpo (todas as partes de texto,
+    plain e html) e os anexos mudancas-*.json / mudancas-*.txt (JSON puro ou o texto com o bloco).
     """
-    for t in (bruto, re.sub(r" ?\r?\n", " ", bruto), re.sub(r"\r?\n", "", bruto)):
-        try:
-            return json.loads(t)
-        except json.JSONDecodeError:
+    with open(caminho, "rb") as f:
+        msg = BytesParser(policy=policy.default).parse(f)
+    assunto = str(msg.get("subject", "")).strip() or os.path.basename(caminho)
+    achados = {}
+
+    def junta(lista):
+        for nome, dados, erro in lista:
+            if nome not in achados or achados[nome][0] is None:
+                achados[nome] = (dados, erro)
+
+    for parte in msg.walk():
+        if parte.is_multipart():
             continue
-    return None
+        arquivo = parte.get_filename() or ""
+        m = ANEXO.match(os.path.basename(arquivo))
+        if m:
+            try:
+                bruto = parte.get_payload(decode=True) or b""
+                texto = bruto.decode("utf-8-sig")
+            except (UnicodeDecodeError, LookupError):
+                junta([(m.group(1) + ".json", None, "anexo ilegível")])
+                continue
+            try:
+                dados = json.loads(texto)
+            except json.JSONDecodeError:
+                junta(extrair_mudancas_do_texto(texto) or [(m.group(1) + ".json", None, "anexo não é JSON")])
+                continue
+            if isinstance(dados, dict) and dados.get("tipo"):
+                junta([(m.group(1) + ".json", dados, None)])
+            else:
+                junta([(m.group(1) + ".json", None, "anexo não é um arquivo de mudanças")])
+        elif parte.get_content_type() in ("text/plain", "text/html") and not arquivo:
+            junta(extrair_mudancas_do_texto(_texto_da_parte(parte)))
+    return assunto, [(n, d, e) for n, (d, e) in achados.items()]
 
 
 def main():
@@ -97,26 +120,34 @@ def main():
 
     # e-mail → arquivos de mudanças que ele traz (para saber depois quais e-mails apagar)
     arquivos_do_email = {}
+    problemas = 0
     for caminho in emails_da_caixa(maildir):
-        assunto, texto = texto_do_email(caminho)
-        blocos = BLOCO.findall(texto)
+        try:
+            assunto, blocos = blocos_do_email(caminho)
+        except Exception as e:  # um e-mail estranho na caixa não pode parar o resto
+            print(f"⚠ Não consegui ler {os.path.basename(caminho)} ({e}). Ignorado.")
+            continue
         if not blocos:
             continue
-        nomes = []
-        for nome, bruto in blocos:
+        nomes, completo = [], True
+        for nome, dados, erro in blocos:
             destino = os.path.join(aplicar_mudancas.MUDANCAS_DIR, nome)
-            if nome not in controle and not os.path.exists(destino):
-                dados = json_do_bloco(bruto)
-                if not isinstance(dados, dict) or not dados.get("tipo"):
-                    print(f"⚠ Não consegui ler o JSON de {nome} (e-mail: {assunto}). O e-mail fica na caixa.")
-                    continue
-                aplicar_mudancas.salvar(destino, dados)
-                print(f"✔ {nome} (de: {assunto})")
+            if nome in controle or os.path.exists(destino):
+                nomes.append(nome)
+                continue
+            if erro:
+                print(f"⚠ {nome} (e-mail: {assunto}): {erro}. Nada foi gravado e o e-mail fica na caixa;"
+                      " reenvie pela página.")
+                problemas += 1
+                completo = False
+                continue
+            aplicar_mudancas.salvar(destino, dados)
+            print(f"✔ {nome} (de: {assunto})")
             nomes.append(nome)
-        if nomes:
+        if nomes and completo:
             arquivos_do_email[caminho] = (assunto, nomes)
 
-    if not arquivos_do_email:
+    if not arquivos_do_email and not problemas:
         print(f"Nenhum e-mail de mudanças em {maildir}.")
     print()
     # o fluxo normal (com as mesmas perguntas) aplica tudo o que estiver pendente em content/mudancas/
