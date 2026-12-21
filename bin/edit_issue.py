@@ -12,7 +12,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
 from fflch_common import (  # noqa: E402
-    responsaveis_da_tarefa, estagiarios_da_tarefa, redigir_descricao,
+    responsaveis_da_tarefa, redigir_descricao,
     oferecer_aviso_email, aviso_issue, escolher_issue_cli, resolver_issue, rotulo_issue,
 )
 
@@ -73,9 +73,9 @@ def main():
             alterou = True
 
     if input("Alterar o responsável? [s/N] ").strip().lower() == "s":
-        candidatos = list(dict.fromkeys(responsaveis_da_tarefa(task) + estagiarios_da_tarefa(task)))
+        candidatos = list(dict.fromkeys(responsaveis_da_tarefa(task)))
         if not candidatos:
-            print("⚠ A tarefa não tem responsáveis/estagiários ativos.")
+            print("⚠ A tarefa não tem responsáveis.")
         else:
             print()
             novo = escolher(candidatos, str, "Novo responsável")

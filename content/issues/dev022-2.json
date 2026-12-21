@@ -1,7 +1,8 @@
 {
   "numero": 16,
-  "status": true,
+  "status": false,
   "descricao": "Reconstruir a API que disponibiliza docentes, funcionários, chefes e estagiários. Porém usando nome social",
   "data": "20/02/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "data_fechamento": "20/12/2026"
 }

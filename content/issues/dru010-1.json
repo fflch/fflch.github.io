@@ -1,7 +1,13 @@
 {
   "numero": 38,
   "status": true,
-  "descricao": "Implementar elementos no webform: Número USP Docente, Número USP discente de graduação, Número USP discente de Pós-Graduação, Número USP de funcionário, Lista de Departamentos, Programas de Pós-Graduação, Cursos de Graduação, Habilitações Graduação, Número USP de aluno estrangeiro intercambista. Colocar na produção.",
+  "descricao": "Liberar campos do replicado nos formulários (ex: validar se um número USP é de aluno de graduação). Elementos: Número USP Docente, Número USP discente de graduação, Número USP discente de Pós-Graduação, Número USP de funcionário, Lista de Departamentos, Programas de Pós-Graduação, Cursos de Graduação, Habilitações Graduação, Número USP de aluno estrangeiro intercambista. Colocar na produção.",
   "data": "27/05/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "comentarios": [
+    {
+      "data": "20/12/2026",
+      "texto": "Descrição atualizada. Anterior: Implementar elementos no webform: Número USP Docente, Número USP discente de graduação, Número USP discente de Pós-Graduação, Número USP de funcionário, Lista de Departamentos, Programas de Pós-Graduação, Cursos de Graduação, Habilitações Graduação, Número USP de aluno estrangeiro intercambista. Colocar na produção."
+    }
+  ]
 }

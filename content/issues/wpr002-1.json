@@ -1,7 +1,13 @@
 {
   "numero": 67,
   "status": true,
-  "descricao": "Fazer template wordpress com identidade visual da FFLCH",
+  "descricao": "Fazer o tema WordPress com a identidade visual da FFLCH, paralelo ao tema do Drupal.",
   "data": "14/10/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "comentarios": [
+    {
+      "data": "20/12/2026",
+      "texto": "Descrição atualizada. Anterior: Fazer template wordpress com identidade visual da FFLCH"
+    }
+  ]
 }

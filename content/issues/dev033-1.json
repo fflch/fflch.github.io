@@ -1,7 +1,8 @@
 {
   "numero": 48,
-  "status": true,
+  "status": false,
   "descricao": "criar CRUD para ‘obras’ e fazer a importação das obras - marcar com o professor",
   "data": "20/07/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Thiago Gomes Veríssimo",
+  "data_fechamento": "20/12/2026"
 }

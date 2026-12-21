@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-11T14:58:32-03:00",
+  "gerado_em": "2026-12-20T23:02:54-03:00",
   "repos": [
     {
       "org": "fflch",
@@ -8,8 +8,12 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-11T17:17:41Z",
+      "ultimo_commit": "2026-12-14T00:42:05Z",
       "commiters": [
+        [
+          "Gvargas1968",
+          2
+        ],
         [
           "thiagogomesverissimo",
           1
@@ -123,13 +127,10 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
+          "codigo": "pro011",
+          "titulo": "fflch/ansible-cups",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
             "Thiago Gomes Veríssimo"
           ]
         }
@@ -245,7 +246,7 @@
       "org": "fflch",
       "nome": "fflch/ansible-role-fsecure",
       "url": "https://github.com/fflch/ansible-role-fsecure",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2025-02-10T19:27:55Z",
@@ -265,13 +266,10 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
-          "ativa": true,
+          "codigo": "pro012",
+          "titulo": "fflch/ansible-role-fsecure",
+          "ativa": false,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
             "Thiago Gomes Veríssimo"
           ]
         }
@@ -317,14 +315,11 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
+          "codigo": "pro013",
+          "titulo": "fflch/ansible-role-proaluno",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
-            "Thiago Gomes Veríssimo"
+            "Mônica Colacique"
           ]
         }
       ]
@@ -333,7 +328,7 @@
       "org": "fflch",
       "nome": "fflch/ansible-role-sambadc",
       "url": "https://github.com/fflch/ansible-role-sambadc",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2025-11-12T12:04:56Z",
@@ -349,13 +344,10 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
-          "ativa": true,
+          "codigo": "pro014",
+          "titulo": "fflch/ansible-role-sambadc",
+          "ativa": false,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
             "Thiago Gomes Veríssimo"
           ]
         }
@@ -398,7 +390,7 @@
       "org": "fflch",
       "nome": "fflch/ansible-role-tasks",
       "url": "https://github.com/fflch/ansible-role-tasks",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2026-11-26T01:36:54Z",
@@ -416,19 +408,7 @@
           21
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "pro010",
-          "titulo": "Ansible",
-          "ativa": true,
-          "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
-            "Thiago Gomes Veríssimo"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "fflch",
@@ -461,7 +441,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-10-23T19:02:56Z",
+      "ultimo_commit": "2026-12-11T18:40:13Z",
       "commiters": [
         [
           "kawanks",
@@ -469,7 +449,7 @@
         ],
         [
           "thiagogomesverissimo",
-          31
+          36
         ],
         [
           "alecostaweb",
@@ -514,11 +494,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-08-28T13:18:47Z",
+      "ultimo_commit": "2026-12-11T18:20:11Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          21
+          24
         ],
         [
           "ricardfo",
@@ -568,7 +548,7 @@
           "titulo": "fflch/boletim",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -580,7 +560,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-11T17:17:35Z",
+      "ultimo_commit": "2026-12-13T14:13:57Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -631,10 +611,10 @@
       "tarefas": [
         {
           "codigo": "dru004",
-          "titulo": "Pull Requests – Centro da Metrópole",
+          "titulo": "fflch/cem-theme",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -655,11 +635,11 @@
       ],
       "tarefas": [
         {
-          "codigo": "dru004",
-          "titulo": "Pull Requests – Centro da Metrópole",
+          "codigo": "dru013",
+          "titulo": "fflch/centrodametropole_breadcrumb",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -678,23 +658,16 @@
           3
         ]
       ],
-      "tarefas": []
-    },
-    {
-      "org": "fflch",
-      "nome": "fflch/comaprend",
-      "url": "https://github.com/fflch/comaprend",
-      "situacao": "publico",
-      "privado": false,
-      "branch": "main",
-      "ultimo_commit": "2024-09-09T20:39:05Z",
-      "commiters": [
-        [
-          "thiagogomesverissimo",
-          1
-        ]
-      ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev046",
+          "titulo": "fflch/cis",
+          "ativa": true,
+          "responsaveis": [
+            "Mônica Colacique"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -720,7 +693,7 @@
           "titulo": "fflch/compras",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -729,7 +702,7 @@
       "org": "fflch",
       "nome": "fflch/consultas",
       "url": "https://github.com/fflch/consultas",
-      "situacao": "privado",
+      "situacao": "arquivado",
       "privado": true,
       "branch": "master",
       "ultimo_commit": "2026-03-12T21:01:59Z",
@@ -756,15 +729,15 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-08T13:06:32Z",
+      "ultimo_commit": "2026-12-15T18:08:56Z",
       "commiters": [
+        [
+          "ricardfo",
+          13
+        ],
         [
           "alan-neves",
           12
-        ],
-        [
-          "ricardfo",
-          5
         ],
         [
           "thiagogomesverissimo",
@@ -789,7 +762,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-08-26T21:59:39Z",
+      "ultimo_commit": "2026-12-15T12:46:48Z",
       "commiters": [
         [
           "Euak",
@@ -800,8 +773,8 @@
           70
         ],
         [
-          "acesarfs",
-          7
+          "xcolacique",
+          11
         ]
       ],
       "tarefas": [
@@ -810,7 +783,7 @@
           "titulo": "fflch/cortec",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -819,7 +792,7 @@
       "org": "fflch",
       "nome": "fflch/curso-moodle",
       "url": "https://github.com/fflch/curso-moodle",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2023-05-24T21:15:56Z",
@@ -837,16 +810,7 @@
           119
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "doc001",
-          "titulo": "Documentação Técnica",
-          "ativa": true,
-          "responsaveis": [
-            "Thiago Gomes Veríssimo"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "fflch",
@@ -879,7 +843,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-11T14:33:20Z",
+      "ultimo_commit": "2026-12-16T14:25:10Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -907,19 +871,28 @@
     },
     {
       "org": "fflch",
-      "nome": "fflch/dashboard-computadores",
-      "url": "https://github.com/fflch/dashboard-computadores",
+      "nome": "fflch/dashboard",
+      "url": "https://github.com/fflch/dashboard",
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-09-20T00:43:46Z",
+      "ultimo_commit": "2026-12-20T22:01:58Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          1
+          16
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev047",
+          "titulo": "fflch/dashboard",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -928,7 +901,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-11-06T14:51:22Z",
+      "ultimo_commit": "2026-12-17T00:26:47Z",
       "commiters": [
         [
           "xcolacique",
@@ -940,7 +913,7 @@
         ],
         [
           "thiagogomesverissimo",
-          3
+          5
         ]
       ],
       "tarefas": [
@@ -949,7 +922,7 @@
           "titulo": "fflch/delpo",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -980,6 +953,31 @@
     },
     {
       "org": "fflch",
+      "nome": "fflch/discentes",
+      "url": "https://github.com/fflch/discentes",
+      "situacao": "publico",
+      "privado": false,
+      "branch": "master",
+      "ultimo_commit": "2026-12-19T22:46:26Z",
+      "commiters": [
+        [
+          "thiagogomesverissimo",
+          11
+        ]
+      ],
+      "tarefas": [
+        {
+          "codigo": "dev048",
+          "titulo": "fflch/discentes",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
+    },
+    {
+      "org": "fflch",
       "nome": "fflch/dns",
       "url": "https://github.com/fflch/dns",
       "situacao": "publico",
@@ -992,7 +990,41 @@
           5
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev050",
+          "titulo": "fflch/dns",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
+    },
+    {
+      "org": "fflch",
+      "nome": "fflch/docentes",
+      "url": "https://github.com/fflch/docentes",
+      "situacao": "publico",
+      "privado": false,
+      "branch": "main",
+      "ultimo_commit": "2026-12-19T23:01:54Z",
+      "commiters": [
+        [
+          "thiagogomesverissimo",
+          15
+        ]
+      ],
+      "tarefas": [
+        {
+          "codigo": "dev049",
+          "titulo": "fflch/docentes",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1016,7 +1048,16 @@
           41
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dru001",
+          "titulo": "Drupal",
+          "ativa": true,
+          "responsaveis": [
+            "Augusto César Freire Santiago"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1053,7 +1094,7 @@
       "org": "fflch",
       "nome": "fflch/equipamentos",
       "url": "https://github.com/fflch/equipamentos",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2026-06-09T12:26:54Z",
@@ -1086,7 +1127,7 @@
       "org": "fflch",
       "nome": "fflch/etiquetas",
       "url": "https://github.com/fflch/etiquetas",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2026-11-21T19:45:04Z",
@@ -1108,7 +1149,7 @@
         {
           "codigo": "dev002",
           "titulo": "fflch/etiquetas",
-          "ativa": true,
+          "ativa": false,
           "responsaveis": [
             "Ricardo Fontoura"
           ]
@@ -1177,11 +1218,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-11-18T13:52:30Z",
+      "ultimo_commit": "2026-12-17T13:38:12Z",
       "commiters": [
         [
           "ricardfo",
-          57
+          58
         ],
         [
           "alan-neves",
@@ -1251,7 +1292,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-10T01:19:25Z",
+      "ultimo_commit": "2026-12-13T00:58:46Z",
       "commiters": [
         [
           "pmarsceill",
@@ -1259,14 +1300,23 @@
         ],
         [
           "thiagogomesverissimo",
-          212
+          216
         ],
         [
           "SgtSilvio",
           120
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "doc002",
+          "titulo": "fflch/fflch.github.io",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1282,7 +1332,16 @@
           2
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dru012",
+          "titulo": "fflch/fixfflch",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1291,7 +1350,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-11T14:04:07Z",
+      "ultimo_commit": "2026-12-15T17:09:26Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -1324,7 +1383,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-08-26T14:51:32Z",
+      "ultimo_commit": "2026-12-17T18:17:48Z",
       "commiters": [
         [
           "xcolacique",
@@ -1333,9 +1392,22 @@
         [
           "thiagogomesverissimo",
           9
+        ],
+        [
+          "ricardfo",
+          2
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev051",
+          "titulo": "fflch/gwdb",
+          "ativa": true,
+          "responsaveis": [
+            "Mônica Colacique"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1355,7 +1427,16 @@
           2
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev052",
+          "titulo": "fflch/incidentes",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1371,7 +1452,16 @@
           10
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev053",
+          "titulo": "fflch/incidentes-swarm",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1411,7 +1501,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-10-23T12:58:41Z",
+      "ultimo_commit": "2026-12-18T13:59:35Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -1461,7 +1551,7 @@
           "titulo": "fflch/laravel-comet-theme",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -1494,7 +1584,7 @@
           "titulo": "fflch/laravel-fflch-pdf",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -1523,7 +1613,7 @@
           "titulo": "fflch/laravel-fflch-stepper",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -1568,8 +1658,12 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-11T17:17:58Z",
+      "ultimo_commit": "2026-12-18T13:24:04Z",
       "commiters": [
+        [
+          "Gvargas1968",
+          2
+        ],
         [
           "thiagogomesverissimo",
           1
@@ -1608,7 +1702,16 @@
           13
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev054",
+          "titulo": "fflch/macc",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1650,22 +1753,31 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2025-03-25T10:49:01Z",
+      "ultimo_commit": "2026-12-18T15:57:41Z",
       "commiters": [
+        [
+          "thiagogomesverissimo",
+          14
+        ],
         [
           "Lealsi",
           12
-        ],
-        [
-          "thiagogomesverissimo",
-          7
         ],
         [
           "ricardfo",
           2
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev055",
+          "titulo": "fflch/map",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1699,7 +1811,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-11-17T17:29:00Z",
+      "ultimo_commit": "2026-12-18T16:37:19Z",
       "commiters": [
         [
           "ricardfo",
@@ -1727,33 +1839,50 @@
     },
     {
       "org": "fflch",
-      "nome": "fflch/monitoring",
-      "url": "https://github.com/fflch/monitoring",
+      "nome": "fflch/moodle",
+      "url": "https://github.com/fflch/moodle",
       "situacao": "publico",
       "privado": false,
-      "branch": "master",
-      "ultimo_commit": "2026-10-16T21:33:03Z",
+      "branch": "main",
+      "ultimo_commit": "2026-12-20T00:48:36Z",
       "commiters": [
         [
-          "gtfrosg",
-          29
-        ],
-        [
           "thiagogomesverissimo",
-          20
-        ],
-        [
-          "xcolacique",
-          11
+          13
         ]
       ],
       "tarefas": [
         {
-          "codigo": "dev009",
-          "titulo": "fflch/monitoring",
+          "codigo": "dev056",
+          "titulo": "fflch/moodle",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
+    },
+    {
+      "org": "fflch",
+      "nome": "fflch/moodle-auth_senhaunica",
+      "url": "https://github.com/fflch/moodle-auth_senhaunica",
+      "situacao": "publico",
+      "privado": false,
+      "branch": "main",
+      "ultimo_commit": "2026-12-20T00:38:40Z",
+      "commiters": [
+        [
+          "thiagogomesverissimo",
+          5
+        ]
+      ],
+      "tarefas": [
+        {
+          "codigo": "dev057",
+          "titulo": "fflch/moodle-auth_senhaunica",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -1762,7 +1891,7 @@
       "org": "fflch",
       "nome": "fflch/moodle-block-externalsync",
       "url": "https://github.com/fflch/moodle-block-externalsync",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2023-02-13T13:30:14Z",
@@ -1777,6 +1906,31 @@
         ]
       ],
       "tarefas": []
+    },
+    {
+      "org": "fflch",
+      "nome": "fflch/moodle-theme_fflch",
+      "url": "https://github.com/fflch/moodle-theme_fflch",
+      "situacao": "publico",
+      "privado": false,
+      "branch": "main",
+      "ultimo_commit": "2026-12-20T00:47:19Z",
+      "commiters": [
+        [
+          "thiagogomesverissimo",
+          8
+        ]
+      ],
+      "tarefas": [
+        {
+          "codigo": "dev058",
+          "titulo": "fflch/moodle-theme_fflch",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -1817,13 +1971,22 @@
           4
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev067",
+          "titulo": "fflch/oficios-e-memorandos",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
       "nome": "fflch/ojs-block_additionalurl",
       "url": "https://github.com/fflch/ojs-block_additionalurl",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2023-03-10T14:29:26Z",
@@ -1843,7 +2006,7 @@
       "org": "fflch",
       "nome": "fflch/ojs-block_getstats",
       "url": "https://github.com/fflch/ojs-block_getstats",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2023-06-22T01:50:10Z",
@@ -1863,7 +2026,7 @@
       "org": "fflch",
       "nome": "fflch/ojs-plugin-contador",
       "url": "https://github.com/fflch/ojs-plugin-contador",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2024-05-02T13:52:45Z",
@@ -1874,7 +2037,7 @@
       "org": "fflch",
       "nome": "fflch/ojs-plugins",
       "url": "https://github.com/fflch/ojs-plugins",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2023-04-24T17:08:46Z",
@@ -1890,7 +2053,7 @@
       "org": "fflch",
       "nome": "fflch/ojs_composer",
       "url": "https://github.com/fflch/ojs_composer",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2025-05-14T18:25:10Z",
@@ -1930,7 +2093,7 @@
           "titulo": "fflch/orcamento",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -1942,44 +2105,20 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-10T23:58:22Z",
+      "ultimo_commit": "2026-12-15T23:55:38Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          6
-        ]
-      ],
-      "tarefas": []
-    },
-    {
-      "org": "fflch",
-      "nome": "fflch/phppimaco",
-      "url": "https://github.com/fflch/phppimaco",
-      "situacao": "publico",
-      "privado": false,
-      "branch": "master",
-      "ultimo_commit": "2024-09-27T17:50:45Z",
-      "commiters": [
-        [
-          "dbemfica",
-          65
-        ],
-        [
-          "tobias-rocha",
-          7
-        ],
-        [
-          "mrprompt",
-          3
+          13
         ]
       ],
       "tarefas": [
         {
-          "codigo": "bib014",
-          "titulo": "fflch/phppimaco",
+          "codigo": "dev059",
+          "titulo": "fflch/organograma",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -1998,7 +2137,16 @@
           6
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev060",
+          "titulo": "fflch/plantas",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -2024,14 +2172,11 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
+          "codigo": "pro015",
+          "titulo": "fflch/playbooks-proaluno-fflch",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
-            "Thiago Gomes Veríssimo"
+            "Mônica Colacique"
           ]
         }
       ]
@@ -2040,7 +2185,7 @@
       "org": "fflch",
       "nome": "fflch/portarias",
       "url": "https://github.com/fflch/portarias",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2026-08-21T14:18:52Z",
@@ -2100,11 +2245,11 @@
       "situacao": "privado",
       "privado": true,
       "branch": "master",
-      "ultimo_commit": "2026-12-08T03:13:15Z",
+      "ultimo_commit": "2026-12-12T01:46:59Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          696
+          698
         ],
         [
           "ricardfo",
@@ -2118,12 +2263,9 @@
       "tarefas": [
         {
           "codigo": "pro010",
-          "titulo": "Ansible",
+          "titulo": "fflch/provisioner",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
             "Thiago Gomes Veríssimo"
           ]
         }
@@ -2133,7 +2275,7 @@
       "org": "fflch",
       "nome": "fflch/provisioner-dev",
       "url": "https://github.com/fflch/provisioner-dev",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2026-09-16T10:34:31Z",
@@ -2151,19 +2293,7 @@
           34
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "pro010",
-          "titulo": "Ansible",
-          "ativa": true,
-          "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
-            "Thiago Gomes Veríssimo"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "fflch",
@@ -2172,7 +2302,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-10-29T21:02:25Z",
+      "ultimo_commit": "2026-12-18T11:57:39Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -2180,7 +2310,7 @@
         ],
         [
           "xcolacique",
-          27
+          44
         ],
         [
           "ricardfo",
@@ -2226,7 +2356,7 @@
       "org": "fflch",
       "nome": "fflch/scripts",
       "url": "https://github.com/fflch/scripts",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2025-12-17T18:32:21Z",
@@ -2302,7 +2432,16 @@
           5
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev061",
+          "titulo": "fflch/staticpages",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -2311,7 +2450,7 @@
       "situacao": "privado",
       "privado": true,
       "branch": "master",
-      "ultimo_commit": "2026-12-07T23:07:55Z",
+      "ultimo_commit": "2026-12-18T13:50:45Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -2323,26 +2462,19 @@
         ],
         [
           "ricardfo",
-          80
+          86
         ]
       ],
-      "tarefas": []
-    },
-    {
-      "org": "fflch",
-      "nome": "fflch/stou-monitoring",
-      "url": "https://github.com/fflch/stou-monitoring",
-      "situacao": "publico",
-      "privado": false,
-      "branch": "main",
-      "ultimo_commit": "2026-08-21T20:12:53Z",
-      "commiters": [
-        [
-          "thiagogomesverissimo",
-          4
-        ]
-      ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev068",
+          "titulo": "fflch/stipass",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -2409,7 +2541,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-11-16T11:28:11Z",
+      "ultimo_commit": "2026-12-17T14:35:22Z",
       "commiters": [
         [
           "v1t4o",
@@ -2442,22 +2574,31 @@
       "situacao": "privado",
       "privado": true,
       "branch": "main",
-      "ultimo_commit": "2026-12-11T17:37:20Z",
+      "ultimo_commit": "2026-12-20T01:03:22Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          131
-        ],
-        [
-          "ricardfo",
-          40
+          164
         ],
         [
           "xcolacique",
-          18
+          63
+        ],
+        [
+          "ricardfo",
+          53
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "pro017",
+          "titulo": "fflch/traefik",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -2483,11 +2624,11 @@
       ],
       "tarefas": [
         {
-          "codigo": "dru004",
-          "titulo": "Pull Requests – Centro da Metrópole",
+          "codigo": "dru014",
+          "titulo": "fflch/urbandatabrasil_userform",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -2510,7 +2651,16 @@
           1
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev062",
+          "titulo": "fflch/verbalcollocations",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "fflch",
@@ -2519,11 +2669,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-03T13:47:29Z",
+      "ultimo_commit": "2026-12-18T13:28:30Z",
       "commiters": [
         [
           "ricardfo",
-          11
+          19
         ],
         [
           "thiagogomesverissimo",
@@ -2569,7 +2719,7 @@
           "titulo": "fflch/webform_ficha_catalografica",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -2581,11 +2731,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-10T23:14:19Z",
+      "ultimo_commit": "2026-12-12T11:31:55Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          29
+          30
         ],
         [
           "Gvargas1968",
@@ -2639,15 +2789,15 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-10-14T17:17:45Z",
+      "ultimo_commit": "2026-12-16T16:43:53Z",
       "commiters": [
+        [
+          "xcolacique",
+          4
+        ],
         [
           "andisandis-lima",
           3
-        ],
-        [
-          "xcolacique",
-          2
         ],
         [
           "thiagogomesverissimo",
@@ -2669,7 +2819,7 @@
       "org": "fflch",
       "nome": "fflch/x",
       "url": "https://github.com/fflch/x",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2026-09-24T10:49:10Z",
@@ -2786,13 +2936,10 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
+          "codigo": "pro016",
+          "titulo": "uspdev/ansible-role-sssd-ldap",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
             "Thiago Gomes Veríssimo"
           ]
         }
@@ -2845,11 +2992,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2024-10-02T17:11:13Z",
+      "ultimo_commit": "2026-12-14T18:45:09Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          5
+          11
         ],
         [
           "pcalvesUSP",
@@ -2860,7 +3007,7 @@
         {
           "codigo": "bib007",
           "titulo": "uspdev/assinatura",
-          "ativa": false,
+          "ativa": true,
           "responsaveis": [
             "Thiago Gomes Veríssimo"
           ]
@@ -2874,7 +3021,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-11-25T10:27:47Z",
+      "ultimo_commit": "2026-12-17T11:10:18Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -2882,7 +3029,7 @@
         ],
         [
           "Marcelo-k-USP",
-          1
+          3
         ]
       ],
       "tarefas": [
@@ -3006,7 +3153,16 @@
           12
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev063",
+          "titulo": "uspdev/cepe",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "uspdev",
@@ -3015,11 +3171,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-09T18:50:30Z",
+      "ultimo_commit": "2026-12-16T16:58:50Z",
       "commiters": [
         [
           "masakik",
-          652
+          665
         ],
         [
           "fgmusp",
@@ -3143,7 +3299,7 @@
         {
           "codigo": "dev001",
           "titulo": "uspdev/copaco",
-          "ativa": true,
+          "ativa": false,
           "responsaveis": [
             "Ricardo Fontoura"
           ]
@@ -3237,15 +3393,15 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-02T19:40:13Z",
+      "ultimo_commit": "2026-12-18T18:04:21Z",
       "commiters": [
         [
           "masakik",
-          227
+          229
         ],
         [
           "ViniRafaelVale",
-          31
+          35
         ],
         [
           "alecostaweb",
@@ -3333,7 +3489,16 @@
           4
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev064",
+          "titulo": "uspdev/dockerfiles",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "uspdev",
@@ -3410,7 +3575,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-08-28T14:46:02Z",
+      "ultimo_commit": "2026-12-16T18:34:15Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -3431,7 +3596,7 @@
           "titulo": "uspdev/estagios",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -3717,7 +3882,7 @@
           "titulo": "uspdev/impressoras",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -3890,7 +4055,7 @@
           "titulo": "uspdev/laravel-usp-theme",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -3943,7 +4108,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-11-20T11:45:40Z",
+      "ultimo_commit": "2026-12-18T17:36:04Z",
       "commiters": [
         [
           "Potalej",
@@ -3951,14 +4116,23 @@
         ],
         [
           "thiagogomesverissimo",
-          48
+          51
         ],
         [
           "TalitaVentura16",
           40
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev065",
+          "titulo": "uspdev/moodle-block_extensao",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "uspdev",
@@ -4147,7 +4321,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-01T13:48:10Z",
+      "ultimo_commit": "2026-12-17T13:41:50Z",
       "commiters": [
         [
           "masakik",
@@ -4213,14 +4387,11 @@
       ],
       "tarefas": [
         {
-          "codigo": "pro010",
-          "titulo": "Ansible",
+          "codigo": "pro015",
+          "titulo": "fflch/playbooks-proaluno-fflch",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura",
-            "Augusto César Freire Santiago",
-            "Mônica Colacique",
-            "Thiago Gomes Veríssimo"
+            "Mônica Colacique"
           ]
         }
       ]
@@ -4247,7 +4418,16 @@
           23
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "dev066",
+          "titulo": "uspdev/ponto",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "uspdev",
@@ -4304,11 +4484,11 @@
       "situacao": "privado",
       "privado": true,
       "branch": "main",
-      "ultimo_commit": "2026-12-02T19:00:57Z",
+      "ultimo_commit": "2026-12-16T21:07:46Z",
       "commiters": [
         [
           "masakik",
-          47
+          53
         ],
         [
           "thiagogomesverissimo",
@@ -4344,11 +4524,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-11T00:17:07Z",
+      "ultimo_commit": "2026-12-12T13:56:21Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          91
+          97
         ],
         [
           "ricardfo",
@@ -4365,7 +4545,7 @@
           "titulo": "uspdev/rede",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -4516,7 +4696,7 @@
           "titulo": "uspdev/salas",
           "ativa": true,
           "responsaveis": [
-            "Mônica Colacique"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -4528,11 +4708,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-08T18:29:03Z",
+      "ultimo_commit": "2026-12-17T11:37:16Z",
       "commiters": [
         [
           "Marcelo-k-USP",
-          273
+          278
         ],
         [
           "joao31toledo",
@@ -4540,7 +4720,7 @@
         ],
         [
           "dependabot[bot]",
-          12
+          13
         ]
       ],
       "tarefas": []
@@ -4615,7 +4795,16 @@
           12
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "bib020",
+          "titulo": "uspdev/senhaunica-faker",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "uspdev",
@@ -4716,11 +4905,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-12-07T18:22:58Z",
+      "ultimo_commit": "2026-12-14T14:13:10Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          126
+          127
         ],
         [
           "masakik",
@@ -4737,7 +4926,7 @@
           "titulo": "uspdev/senhaunica-socialite",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -4861,7 +5050,7 @@
       "org": "uspdev",
       "nome": "uspdev/slides",
       "url": "https://github.com/uspdev/slides",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2019-05-24T18:22:37Z",
@@ -4879,16 +5068,7 @@
           5
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "doc001",
-          "titulo": "Documentação Técnica",
-          "ativa": true,
-          "responsaveis": [
-            "Thiago Gomes Veríssimo"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "uspdev",
@@ -5007,7 +5187,7 @@
       "org": "uspdev",
       "nome": "uspdev/tv-tools",
       "url": "https://github.com/uspdev/tv-tools",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2019-10-17T10:40:06Z",
@@ -5065,7 +5245,16 @@
           9
         ]
       ],
-      "tarefas": []
+      "tarefas": [
+        {
+          "codigo": "doc003",
+          "titulo": "uspdev/uspdev.github.io",
+          "ativa": true,
+          "responsaveis": [
+            "Thiago Gomes Veríssimo"
+          ]
+        }
+      ]
     },
     {
       "org": "uspdev",
@@ -5167,11 +5356,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2026-11-30T14:16:05Z",
+      "ultimo_commit": "2026-12-15T11:48:09Z",
       "commiters": [
         [
           "thiagogomesverissimo",
-          176
+          178
         ],
         [
           "alecostaweb",
@@ -5188,7 +5377,7 @@
           "titulo": "uspdev/web-ldap-admin",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -5363,7 +5552,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "master",
-      "ultimo_commit": "2025-10-30T22:34:38Z",
+      "ultimo_commit": "2026-12-17T12:07:16Z",
       "commiters": [
         [
           "thiagogomesverissimo",
@@ -5372,6 +5561,10 @@
         [
           "masakik",
           4
+        ],
+        [
+          "alecostaweb",
+          1
         ]
       ],
       "tarefas": [
@@ -5392,11 +5585,11 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-10T10:18:39Z",
+      "ultimo_commit": "2026-12-17T11:18:49Z",
       "commiters": [
         [
           "Marcelo-k-USP",
-          4
+          5
         ]
       ],
       "tarefas": []

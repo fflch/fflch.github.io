@@ -1,6 +1,6 @@
 {
   "numero": 76,
-  "status": true,
+  "status": false,
   "descricao": "Cadastrar no sistema os repositórios: incidentes, fixfflch, incidentes-swarm, cis, webapps, wp-fflch-theme, controleportarias, dashboard-computadores, plantas, compras, stou-monitoring, portarias, wordpress, memorianegra e pragmatica-drupal-module.",
   "data": "16/11/2026",
   "responsavel": "Thiago Gomes Veríssimo",
@@ -9,5 +9,6 @@
       "data": "21/11/2026",
       "texto": "Usar novo recurso que pega e classifica repositórios no Github"
     }
-  ]
+  ],
+  "data_fechamento": "20/12/2026"
 }

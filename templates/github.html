@@ -47,6 +47,8 @@
     --shadow: none;
 }
 body { background: var(--surface); color: var(--text-primary); padding: 32px 16px; }
+.topo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 2px; }
+.topo svg { width: 30px; height: 30px; }
 .wrap { max-width: 1400px; margin: 0 auto; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -55,11 +57,31 @@ h1 { font-size: 1.8rem; }
 
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
 .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+.kpi .l { text-transform: none; }
+.kpi .barra { display: flex; height: 6px; border-radius: 999px; overflow: hidden; margin: 8px 0 6px; background: var(--border); }
+.kpi .barra span { display: block; height: 100%; }
+.kpi .barra .publico { background: var(--ok-dot); }
+.kpi .barra .arquivado { background: #b5b4ab; }
+.kpi .barra .privado { background: #8a6fd1; }
 .kpi .v { font-size: 2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .kpi .l { color: var(--text-secondary); font-size: .9rem; font-weight: 600; }
 .kpi .n { color: var(--text-muted); font-size: .78rem; margin-top: 2px; }
 
 /* filtros */
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 0; border-right: 1px solid var(--border);
+              background: transparent; color: var(--text-secondary); font-size: .85rem; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--surface-2); color: var(--text-primary); }
+.seg button.active { background: var(--text-primary); color: var(--surface); }
+.seg .n { font-size: .72rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--surface-2); color: var(--text-secondary); }
+.seg button.active .n { background: rgba(255,255,255,.2); color: inherit; }
+.bolinha { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.bolinha.publico { background: var(--ok-dot); }
+.bolinha.arquivado { background: #b5b4ab; }
+.bolinha.privado { background: #8a6fd1; }
+tr.repo[data-sit="arquivado"] .repo-nome a { color: var(--text-secondary); }
+tr.repo[data-sit="arquivado"] td { background: repeating-linear-gradient(135deg, transparent 0 12px, rgba(0,0,0,.012) 12px 24px); }
 .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; font-size: .88rem; }
 .filters select, .filters input { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border);
                                   border-radius: 8px; padding: 6px 10px; font-size: .88rem; }
@@ -130,31 +152,38 @@ tr.sep .g-n { color: var(--text-muted); font-size: .8rem; margin-left: 6px; }
 {% block content %}
 <div class="wrap">
 <p><a href="index.html">← Voltar ao planejamento</a></p>
-<h1>Repositórios no GitHub</h1>
+<div class="topo"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><h1 class="m-0">Repositórios no GitHub</h1></div>
 <div class="sub">Organizações fflch e uspdev. Dados coletados em {{ gerado_em }}</div>
 
 <div class="kpis">
 {% for k in kpis %}
     <div class="kpi"><div class="v">{{ k.total }}</div><div class="l">{{ k.org }}</div>
+        <div class="barra" title="públicos · arquivados · privados"><span class="publico" style="width: {{ 100 * k.publicos / k.total if k.total else 0 }}%"></span><span class="arquivado" style="width: {{ 100 * k.arquivados / k.total if k.total else 0 }}%"></span><span class="privado" style="width: {{ 100 * k.privados / k.total if k.total else 0 }}%"></span></div>
         <div class="n">{{ k.publicos }} públicos ativos · {{ k.sem_tarefa }} {{ k.sem_tarefa_rotulo }}</div>
         <div class="n">{{ k.arquivados }} arquivados · {{ k.privados }} privados</div></div>
 {% endfor %}
 </div>
 
+{% set n_pub = repos|selectattr("situacao", "equalto", "publico")|list|length %}
+{% set n_arq = repos|selectattr("situacao", "equalto", "arquivado")|list|length %}
+{% set n_priv = repos|selectattr("situacao", "equalto", "privado")|list|length %}
 <div class="filters">
-    <select id="f-org" aria-label="Organização"><option value="">Todas as organizações</option>{% for k in kpis %}<option>{{ k.org }}</option>{% endfor %}</select>
-    <select id="f-sit" aria-label="Situação">
-        <option value="">Todas as situações</option>
-        <option value="publico">Público</option>
-        <option value="arquivado">Arquivado</option>
-        <option value="privado">Privado</option>
-    </select>
-    <select id="f-task" aria-label="Tarefa">
-        <option value="">Com e sem tarefa</option>
-        <option value="sim">Com tarefa</option>
-        <option value="nao">Sem tarefa</option>
-    </select>
-    <input id="f-busca" type="search" placeholder="Buscar repositório, pessoa, tarefa…">
+    <div class="seg" role="group" aria-label="Situação" data-filtro="sit">
+        <button type="button" class="active" data-v="" aria-pressed="true">Todos <span class="n">{{ repos|length }}</span></button>
+        <button type="button" data-v="publico" aria-pressed="false"><i class="bolinha publico"></i>Públicos <span class="n">{{ n_pub }}</span></button>
+        <button type="button" data-v="arquivado" aria-pressed="false"><i class="bolinha arquivado"></i>Arquivados <span class="n">{{ n_arq }}</span></button>
+        <button type="button" data-v="privado" aria-pressed="false"><i class="bolinha privado"></i>Privados <span class="n">{{ n_priv }}</span></button>
+    </div>
+    <div class="seg" role="group" aria-label="Organização" data-filtro="org">
+        <button type="button" class="active" data-v="" aria-pressed="true">fflch + uspdev</button>
+        {% for k in kpis %}<button type="button" data-v="{{ k.org }}" aria-pressed="false">{{ k.org }} <span class="n">{{ k.total }}</span></button>{% endfor %}
+    </div>
+    <div class="seg" role="group" aria-label="Tarefa" data-filtro="task">
+        <button type="button" class="active" data-v="" aria-pressed="true">Com e sem tarefa</button>
+        <button type="button" data-v="sim" aria-pressed="false">Com tarefa</button>
+        <button type="button" data-v="nao" aria-pressed="false">Sem tarefa</button>
+    </div>
+    <input id="f-busca" type="search" placeholder="Buscar repositório, pessoa, tarefa…" aria-label="Buscar">
     <span id="contador"></span>
 </div>
 
@@ -219,11 +248,10 @@ tr.sep .g-n { color: var(--text-muted); font-size: .8rem; margin-left: 6px; }
     var linhas = Array.prototype.filter.call(tbody.rows, function (r) { return !r.dataset.grupo; });
     var ordemOriginal = Array.prototype.slice.call(tbody.rows);
     var ordenado = false;
+    var filtros = { org: '', sit: '', task: '' };
 
     function filtrar() {
-        var org = document.getElementById('f-org').value;
-        var sit = document.getElementById('f-sit').value;
-        var task = document.getElementById('f-task').value;
+        var org = filtros.org, sit = filtros.sit, task = filtros.task;
         var busca = document.getElementById('f-busca').value.trim().toLowerCase();
         var n = 0;
         linhas.forEach(function (tr) {
@@ -244,7 +272,18 @@ tr.sep .g-n { color: var(--text-muted); font-size: .8rem; margin-left: 6px; }
         document.getElementById('vazio').style.display = n ? 'none' : 'block';
     }
 
-    ['f-org', 'f-sit', 'f-task'].forEach(function (id) { document.getElementById(id).addEventListener('change', filtrar); });
+    document.querySelectorAll('.seg[data-filtro]').forEach(function (grupo) {
+        grupo.querySelectorAll('button').forEach(function (b) {
+            b.addEventListener('click', function () {
+                filtros[grupo.dataset.filtro] = b.dataset.v;
+                grupo.querySelectorAll('button').forEach(function (x) {
+                    x.classList.toggle('active', x === b);
+                    x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+                });
+                filtrar();
+            });
+        });
+    });
     document.getElementById('f-busca').addEventListener('input', filtrar);
 
     table.querySelectorAll('th[data-sort]').forEach(function (th) {

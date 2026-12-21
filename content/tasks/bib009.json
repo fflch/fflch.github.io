@@ -1,7 +1,6 @@
 {
-  "peso": 1,
   "titulo": "uspdev/simple-crud-generator",
-  "estagiarios": [],
+  "github": "https://github.com/uspdev/simple-crud-generator",
   "descricao": "A biblioteca uspdev/simple-crud-generator é utilizada criação de CRUD no contexto da USP. As atividades constantes relacionadas a esta biblioteca são: \\bigskip\\begin{itemize} \\item Atualização constante para compatibilidade com versões recentes do PHP; \\item Monitoramento de issues e correções de bugs reportados; \\item Implementação de melhorias e novas funcionalidades; \\item Manutenção da documentação e exemplos de uso; \\end{itemize}",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

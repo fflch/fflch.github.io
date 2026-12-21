@@ -7,6 +7,9 @@
 {% endblock %}
 
 {% block content %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ic-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+</svg>
 <div class="container-fluid">
 
 <a href="#top" class="top-link">(voltar ao topo)</a>
@@ -15,19 +18,30 @@
 <ul>
     <li><a href="acompanhamento.html"><strong>🗂️ Acompanhamento da equipe</strong></a></li>
     <li><a href="reunioes.html"><strong>📅 Reuniões técnicas</strong></a></li>
-    <li><a href="dashboard.html"><strong>📊 Dashboard</strong></a></li>
-    <li><a href="issues-resolvidas.html"><strong>✅ Issues resolvidas (relatório)</strong></a></li>
-    <li><a href="github.html"><strong>🐙 GitHub</strong></a></li>
+    <li><strong>📈 Relatórios</strong>
+        <ul>
+        {% for rel in relatorios %}
+            <li><a href="{{ rel.link }}" target="_blank">📋 {{ rel.titulo }}</a></li>
+        {% endfor %}
+            <li><a href="dashboard.html">📊 Dashboard</a></li>
+            <li><a href="issues-resolvidas.html">✅ Issues resolvidas</a></li>
+            <li><a href="github.html">🐙 GitHub</a></li>
+        </ul>
+    </li>
+    {% if tutoriais %}
+    <li><strong>📚 Tutoriais técnicos</strong>
+        <ul>
+        {% for tut in tutoriais %}
+            <li><a href="{{ tut.link }}" target="_blank">📄 {{ tut.titulo }}</a></li>
+        {% endfor %}
+        </ul>
+    </li>
+    {% endif %}
 </ul>
 <p class="text-muted small mb-1 mt-3">Nesta página:</p>
 <ul>
     <li><a href="#por-pessoa">Organização das atividades por pessoa</a></li>
-{% if estagiarios_summary %}
-    <li><a href="#por-estagiario">Estagiários(as)</a></li>
-{% endif %}
     <li><a href="#estrutura">Organização estrutural das atividades</a></li>
-    <li><a href="#relatorios">Relatórios de gestão</a></li>
-    <li><a href="#tutoriais">Tutoriais técnicos</a></li>
 </ul>
 </div>
 
@@ -42,270 +56,84 @@
     <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle-group="pessoas" data-open="0">Recolher todos</button>
 </div>
 {% for resp in responsaveis_summary %}
+    {% set partes = resp.nome.split() %}
     <details class="pessoa-box" id="resp-{{ resp.safe_id }}" data-group="pessoas">
-    <summary><span class="h5">{{ resp.nome }}</span>
-        <span class="text-muted">— {{ resp.tarefas|length }} atividade(s), peso {{ resp.total_peso }}</span></summary>
-    <table class="table table-bordered table-sm mt-2">
-    <thead>
-    <tr>
-    <th>Tarefa</th>
-    <th style="width:80px;">Peso</th>
-    </tr>
-    </thead>
-    <tbody>
-    {% for t in resp.tarefas %}
-        <tr>
-        <td><a href="#{{ t.codigo }}">{{ t.titulo }}</a></td>
-        <td>{{ t.peso }}</td>
-        </tr>
+    <summary class="grupo-cab pessoa-cab">
+        <span class="avatar" aria-hidden="true">{{ partes[0][0] }}{{ partes[-1][0] if partes|length > 1 }}</span>
+        <h3>{{ resp.nome }}</h3>
+        <span class="grupo-n">{{ resp.n_tarefas }} atividade(s)</span>
+        {% if resp.pendencias %}<span class="pend-pill" title="Issues abertas atribuídas a {{ resp.nome }}">{{ resp.pendencias }} pendência(s)</span>{% endif %}
+    </summary>
+    <div class="tiles">
+    {% for task in resp.tarefas %}
+        <article class="tile ref{{ ' tem-pend' if task.minhas }}" data-codigo="{{ task.codigo }}" tabindex="0" style="--cor: {{ task.cor }}">
+            <div class="tile-cab">
+                <a class="tile-tit" href="#{{ task.codigo }}" title="{{ task.titulo }}">{{ task.titulo }}</a>
+                <span class="tile-icones">
+                    {% if task.minhas %}<span class="pend-pill" title="{{ task.minhas }} issue(s) aberta(s) de {{ resp.nome }} nesta tarefa">{{ task.minhas }}</span>{% endif %}
+                    {% if task.tem_documentacao %}<a href="documentation/{{ task.codigo }}.html" target="_blank" rel="noopener" class="ic" title="Documentação">📘</a>{% endif %}
+                    {% if task.github %}<a href="{{ task.github }}" target="_blank" rel="noopener" class="ic ic-gh" title="Abrir {{ task.github }}"><svg aria-hidden="true"><use href="#ic-github"/></svg></a>{% endif %}
+                </span>
+            </div>
+            {% if task.resumo and task.resumo != task.titulo %}<p class="tile-resumo">{{ task.resumo }}</p>{% endif %}
+            <div class="tile-resp"><span class="resp grupo-tag">{{ task.grupo }}</span>{% if task.so_issue %}<span class="resp so-issue" title="{{ resp.nome }} tem issue atribuída nesta tarefa, que é de outro responsável">issue atribuída</span>{% endif %}</div>
+        </article>
     {% endfor %}
-    <tr class="table-secondary fw-bold">
-    <td>Soma</td>
-    <td>{{ resp.total_peso }}</td>
-    </tr>
-    </tbody>
-    </table>
+    </div>
     </details>
 {% endfor %}
 
-{% if estagiarios_summary %}
-<br><hr><h2 id="por-estagiario"><u>Estagiários(as)</u></h2>
-{% for est in estagiarios_summary %}
-    <details class="pessoa-box" id="est-{{ est.safe_id }}" data-group="pessoas">
-    <summary><span class="h5">{{ est.nome }}</span>
-        <span class="text-muted">— {{ est.tarefas|length }} atividade(s), peso {{ est.total_peso }}</span></summary>
-    <table class="table table-bordered table-sm mt-2">
-    <thead>
-    <tr>
-    <th>Tarefa</th>
-    <th style="width:80px;">Peso</th>
-    </tr>
-    </thead>
-    <tbody>
-    {% for t in est.tarefas %}
-        <tr>
-        <td><a href="#{{ t.codigo }}">{{ t.titulo }}</a></td>
-        <td>{{ t.peso }}</td>
-        </tr>
-    {% endfor %}
-    <tr class="table-secondary fw-bold">
-    <td>Soma</td>
-    <td>{{ est.total_peso }}</td>
-    </tr>
-    </tbody>
-    </table>
-    </details>
-{% endfor %}
-{% endif %}
 
-<div id="estrutura" class="summary-box">
-    <h1>Organização estrutural das atividades</h1>
+<div class="area-filtrada">
+<h1 id="estrutura">Organização estrutural das atividades</h1>
+<p class="text-muted small mb-1">Filtre as tarefas do organograma por texto, GitHub, pendências ou pessoa.</p>
+    <div class="toolbar" role="search">
+        <input type="search" id="t-busca" class="form-control form-control-sm" placeholder="Buscar por título, código, pessoa ou descrição…" aria-label="Buscar tarefa">
+        <div class="seg" role="group" aria-label="Filtrar por GitHub">
+            <button type="button" class="active" data-filtro-github="todas" aria-pressed="true">Todas <span class="n">{{ contagem_github.total }}</span></button>
+            <button type="button" data-filtro-github="github" aria-pressed="false"><svg class="ic-inline" aria-hidden="true"><use href="#ic-github"/></svg> GitHub <span class="n">{{ contagem_github.github }}</span></button>
+            <button type="button" data-filtro-github="fora" aria-pressed="false">Fora do GitHub <span class="n">{{ contagem_github.fora }}</span></button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="t-pend"> Só com pendências</label>
+        <select id="t-pessoa" class="form-select form-select-sm" aria-label="Filtrar por pessoa">
+            <option value="">Todas as pessoas</option>
+            {% for resp in responsaveis_summary %}<option value="{{ resp.nome }}">{{ resp.nome }} ({{ resp.n_tarefas }})</option>{% endfor %}
+        </select>
+        <span id="t-contagem" class="contagem" aria-live="polite"></span>
+        <button type="button" id="t-limpar" class="limpar" hidden>Limpar filtros</button>
+    </div>
+    <p id="t-vazio" class="vazio" hidden>Nenhuma tarefa com esses filtros.</p>
+
+<div class="summary-box">
     <div class="org-controles">
-        <input type="search" id="org-busca" class="form-control form-control-sm" placeholder="Buscar tarefa: código, título ou pessoa (ex: grafica, Mônica)" aria-label="Buscar tarefa no organograma">
-        <span id="org-resultado" class="text-muted small"></span>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="org-expandir">Expandir tudo</button>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="org-recolher">Recolher tarefas</button>
     </div>
-    <p class="text-muted small mb-1">Clique numa sigla para ver as tarefas · passe o mouse numa tarefa para ver a descrição · clique na tarefa para abrir · 📘 = tem documentação extra · <span style="color:#a11b1b">●</span> = pendências abertas.</p>
+    <p class="text-muted small mb-1">Clique numa sigla para ver as tarefas · passe o mouse numa tarefa para ver a descrição · clique na tarefa para abrir · 🐙 = repositório do GitHub · 📘 = tem documentação extra · <span style="color:#a11b1b">●</span> = pendências abertas.</p>
     <div id="organograma" class="organograma mb-4" role="img" aria-label="Organograma das atividades da TI FFLCH"></div>
     <div id="org-tip" class="org-tip"></div>
     <script type="application/json" id="organograma-dados">{{ organograma_json }}</script>
 </div>
 
-{% include "partials/tasks_list.html" %}
-
-<hr class="my-5">
-<h1 id="relatorios">Relatórios de gestão</h1>
-<div class="card shadow-sm mb-5">
-    <div class="card-body">
-        <ul class="list-group list-group-flush">
-        {% if relatorios %}
-            {% for rel in relatorios %}
-            <li class="list-group-item">
-                <a href="{{ rel.link }}" class="fw-bold text-primary text-decoration-none" target="_blank">
-                    📊 {{ rel.titulo }}
-                </a>
-            </li>
-            {% endfor %}
-        {% else %}
-            <li class="list-group-item text-muted">Nenhum relatório cadastrado até o momento.</li>
-        {% endif %}
-        </ul>
-    </div>
+{# Dados de cada tarefa (detalhes do diálogo e filtros); a lista não é exibida, só o organograma. #}
+<div id="tarefas-dados" hidden>
+    {% include "partials/tasks_list.html" %}
+</div>
 </div>
 
-<hr class="my-5">
-<h1 id="tutoriais">Tutoriais Técnicos</h1>
-<div class="card shadow-sm mb-5">
-    <div class="card-body">
-        <ul class="list-group list-group-flush">
-        {% if tutoriais %}
-            {% for tut in tutoriais %}
-            <li class="list-group-item">
-                <a href="{{ tut.link }}" class="fw-bold text-primary text-decoration-none" target="_blank">
-                    📄 {{ tut.titulo }}
-                </a>
-            </li>
-            {% endfor %}
-        {% else %}
-            <li class="list-group-item text-muted">Nenhum tutorial cadastrado até o momento.</li>
-        {% endif %}
-        </ul>
-    </div>
-</div>
+<dialog id="tarefa-dialog" class="tarefa-dialog" aria-labelledby="dlg-titulo">
+    <button type="button" class="dlg-fechar" aria-label="Fechar">×</button>
+    <div class="dlg-conteudo"></div>
+</dialog>
 {% endblock %}
 
 {% block extra_scripts %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="assets/js/organograma.js?v={{ build_id }}"></script>
+<script src="assets/js/home.js?v={{ build_id }}"></script>
 <script>
-// ---------------- Organograma interativo ----------------
-(function () {
-    var el = document.getElementById("organograma");
-    if (!el || !window.d3) {
-        if (el) el.innerHTML = '<p class="text-muted p-3">Não foi possível carregar o organograma (sem acesso à biblioteca D3).</p>';
-        return;
-    }
-    var dados = JSON.parse(document.getElementById("organograma-dados").textContent);
-    var COL = [0, 120, 350, 610];       // posição horizontal de cada nível
-    var DX = 30;                         // distância vertical entre nós
-    var tip = document.getElementById("org-tip");
-
-    var root = d3.hierarchy(dados);
-    root.descendants().forEach(function (d, i) {
-        d.id = i;
-        d.cor = d.data.tipo === "raiz" ? "#cfe8f5" : (d.data.cor || (d.parent && d.parent.cor) || "#fff");
-        if (d.data.tipo === "sigla") d.cor = d.parent.cor;
-        if (d.depth >= 2 && d.children) { d._children = d.children; d.children = null; }
-    });
-
-    var svg = d3.select(el).append("svg");
-    var gLink = svg.append("g");
-    var gNode = svg.append("g");
-    var arvore = d3.tree().nodeSize([DX, 1]).separation(function (a, b) { return a.parent === b.parent ? 1 : 1.5; });
-
-    function corta(s, n) { return s.length > n ? s.slice(0, n - 1) + "…" : s; }
-    function todos(d, out) { out = out || []; out.push(d); (d.children || d._children || []).forEach(function (c) { todos(c, out); }); return out; }
-    function abrir(d) { if (d._children) { d.children = d._children; d._children = null; } }
-    function fechar(d) { if (d.children) { d._children = d.children; d.children = null; } }
-
-    function rotulo(sel) {
-        sel.each(function (d) {
-            var t = d3.select(this), x = d.data;
-            t.selectAll("*").remove();
-            if (x.tipo === "raiz") t.append("tspan").attr("class", "cod").text(x.nome);
-            else if (x.tipo === "area") t.append("tspan").attr("class", "cod").text(x.nome);
-            else if (x.tipo === "sigla") {
-                t.append("tspan").attr("class", "cod").text(corta(x.titulo || x.nome, 34));
-                t.append("tspan").attr("class", "seta").text(" " + (d.children ? "▾" : "▸ " + (d._children || []).length));
-            } else {
-                t.append("tspan").text(corta(x.titulo, 48));
-                if (x.documentacao) t.append("tspan").attr("class", "doc").text(" 📘");
-                if (x.pendencias) t.append("tspan").attr("class", "pend").text("  ● " + x.pendencias);
-            }
-        });
-    }
-
-    function mostrarTip(ev, d) {
-        var x = d.data, h;
-        if (x.tipo === "tarefa") {
-            h = '<div class="t">' + esc(x.titulo) + "</div>"
-              + '<div class="m">' + esc((x.responsaveis.join(", ") || "sem responsável")
-              + (x.estagiarios.length ? " · estagiário(s): " + x.estagiarios.join(", ") : "")
-              + " · peso " + x.peso + (x.pendencias ? " · " + x.pendencias + " pendência(s)" : "")) + "</div>"
-              + '<div class="d">' + esc(x.descricao || "Sem descrição.") + "</div>"
-              + (x.documentacao ? '<div class="m mt-2 mb-0">📘 Tem documentação extra (link no card da tarefa)</div>' : "");
-        } else if (x.tipo === "sigla") {
-            h = '<div class="t">' + esc(x.titulo || x.nome) + "</div>"
-              + '<div class="m">' + (d.children || d._children || []).length + " tarefa(s)"
-              + (x.pendencias ? " · " + x.pendencias + " pendência(s)" : "") + " · clique para "
-              + (d.children ? "recolher" : "ver as tarefas") + "</div>";
-        } else return;
-        tip.innerHTML = h;
-        tip.style.display = "block";
-        moverTip(ev);
-    }
-    function moverTip(ev) {
-        var x = ev.clientX + 16, y = ev.clientY + 16;
-        if (x + tip.offsetWidth > window.innerWidth - 8) x = ev.clientX - tip.offsetWidth - 16;
-        if (y + tip.offsetHeight > window.innerHeight - 8) y = ev.clientY - tip.offsetHeight - 16;
-        tip.style.left = x + "px"; tip.style.top = y + "px";
-    }
-    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-
-    function update() {
-        arvore(root);
-        var x0 = Infinity, x1 = -Infinity;
-        root.each(function (d) { d.y = COL[d.depth]; if (d.x < x0) x0 = d.x; if (d.x > x1) x1 = d.x; });
-
-        var nos = gNode.selectAll("g.no").data(root.descendants(), function (d) { return d.id; })
-            .join(function (enter) {
-                var g = enter.append("g").attr("class", function (d) { return "no " + d.data.tipo; });
-                g.append("rect").attr("rx", 6).attr("y", -11).attr("height", 22);
-                g.append("text").attr("x", 8).attr("dy", "0.35em");
-                g.on("click", function (ev, d) {
-                    if (d.data.tipo === "tarefa") { tip.style.display = "none"; location.hash = "#" + d.data.nome; return; }
-                    if (d.data.tipo === "raiz") return;
-                    if (d.children) fechar(d); else abrir(d);
-                    update();
-                    if (d.data.tipo === "sigla") mostrarTip(ev, d);
-                })
-                .on("mouseenter", mostrarTip)
-                .on("mousemove", moverTip)
-                .on("mouseleave", function () { tip.style.display = "none"; });
-                return g;
-            });
-
-        nos.attr("transform", function (d) { return "translate(" + d.y + "," + d.x + ")"; })
-            .classed("achado", function (d) { return !!d.achado; });
-        nos.select("text").call(rotulo);
-        nos.each(function (d) {
-            d.w = this.querySelector("text").getBBox().width + 16;
-            d3.select(this).select("rect").attr("width", d.w)
-                .attr("fill", d.data.tipo === "tarefa" ? null : d.cor);
-        });
-
-        gLink.selectAll("path.link").data(root.links(), function (l) { return l.target.id; })
-            .join("path").attr("class", "link")
-            .attr("d", function (l) {
-                var sx = l.source.y + l.source.w, sy = l.source.x, tx = l.target.y, ty = l.target.x, mx = sx + (tx - sx) / 2;
-                return "M" + sx + "," + sy + "H" + mx + "V" + ty + "H" + tx;
-            });
-
-        var largura = Math.max.apply(null, root.descendants().map(function (d) { return d.y + d.w; })) + 20;
-        var altura = x1 - x0 + DX * 2;
-        svg.attr("width", largura).attr("height", altura).attr("viewBox", [-10, x0 - DX, largura, altura].join(" "));
-    }
-
-    // busca
-    var busca = document.getElementById("org-busca"), res = document.getElementById("org-resultado");
-    function normal(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
-    busca.addEventListener("input", function () {
-        var termo = normal(busca.value.trim()), achados = 0;
-        todos(root).forEach(function (d) { d.achado = false; });
-        if (termo.length >= 2) {
-            todos(root).forEach(function (d) {
-                var x = d.data;
-                if (x.tipo !== "tarefa") return;
-                var texto = normal([x.nome, x.titulo, x.responsaveis.join(" "), x.estagiarios.join(" ")].join(" "));
-                if (texto.indexOf(termo) >= 0) {
-                    d.achado = true; achados++;
-                    d.ancestors().forEach(abrir);
-                }
-            });
-            res.textContent = achados ? achados + " tarefa(s)" : "nada encontrado";
-        } else res.textContent = "";
-        update();
-    });
-    document.getElementById("org-expandir").addEventListener("click", function () { todos(root).forEach(abrir); update(); });
-    document.getElementById("org-recolher").addEventListener("click", function () {
-        todos(root).forEach(function (d) { if (d.depth >= 2) fechar(d); else abrir(d); }); update();
-    });
-
-    update();
-})();
-</script>
-<script>
-// Abre o <details> (tarefa ou pessoa) apontado pela âncora da URL e rola até ele.
+// Abre o <details> de pessoa apontado pela âncora da URL e rola até ele
+// (as âncoras de tarefa, #<codigo>, abrem o diálogo: ver assets/js/home.js).
 function abrirAncora() {
     if (!location.hash) return;
     var alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));

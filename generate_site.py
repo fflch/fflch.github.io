@@ -17,7 +17,6 @@ from fflch_common import (
     SITE_URL,
     REMETENTE_REUNIAO,
     responsaveis_da_tarefa,
-    estagiarios_da_tarefa,
     descricao_da_tarefa,
 )
 
@@ -579,57 +578,22 @@ def preparar_responsavel_summary(tasks):
         for resp in lista_resp:
             responsaveis[resp].append(task)
 
-    nomes = sorted(responsaveis.keys(), key=lambda x: (x == "Desativado", x))
+    # "Vago" (tarefas sem dono) primeiro, para chamar atenção; "Desativado" no fim
+    nomes = sorted(responsaveis.keys(), key=lambda x: (x != "Vago", x == "Desativado", x))
     summary = []
 
     for nome in nomes:
         tarefas = responsaveis[nome]
-        total_peso = sum(t.get("peso", 0) for t in tarefas)
         safe_id = re.sub(r"\s+", "_", nome.lower())
 
         tarefas_ordenadas = sorted(tarefas, key=lambda x: x["codigo"])
         summary.append({
             "nome": nome,
             "safe_id": safe_id,
-            "total_peso": total_peso,
             "tarefas": [
                 {
                     "codigo": t["codigo"],
                     "titulo": t.get("titulo", ""),
-                    "peso": t.get("peso", "")
-                }
-                for t in tarefas_ordenadas
-            ]
-        })
-
-    return summary
-
-
-def preparar_estagiario_summary(tasks):
-    estagiarios = defaultdict(list)
-
-    for task in tasks:
-        # estagiários marcados como inativos na tarefa não aparecem no site
-        for est in estagiarios_da_tarefa(task):
-            estagiarios[est].append(task)
-
-    nomes = sorted(estagiarios.keys())
-    summary = []
-
-    for nome in nomes:
-        tarefas = estagiarios[nome]
-        total_peso = sum(t.get("peso", 0) for t in tarefas)
-
-        tarefas_ordenadas = sorted(tarefas, key=lambda x: x["codigo"])
-        summary.append({
-            "nome": nome,
-            "safe_id": re.sub(r"\s+", "_", nome.lower()),
-            "total_peso": total_peso,
-            "tarefas": [
-                {
-                    "codigo": t["codigo"],
-                    "titulo": t.get("titulo", ""),
-                    "peso": t.get("peso", "")
                 }
                 for t in tarefas_ordenadas
             ]
@@ -639,26 +603,36 @@ def preparar_estagiario_summary(tasks):
 
 
 def preparar_grupos_tarefas(tasks, issues):
+    """
+    Grupos (siglas) da lista de tarefas da home, na ordem das áreas do organograma (AREAS).
+    Cada tarefa leva o que o card compacto e o diálogo de detalhes precisam, e os dados dos filtros.
+    """
     siglas = load_siglas()
+    area_da_sigla = {}
+    path = os.path.join("content", "siglas.csv")
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                area_da_sigla[row["sigla"]] = row.get("area", "")
+    ordem_area = {codigo: i for i, codigo in enumerate(AREAS)}
+
     groups = group_by_prefix(tasks)
-    sorted_prefixes = sorted(groups.keys())
+    prefixos = sorted(groups, key=lambda p: (ordem_area.get(area_da_sigla.get(p, ""), 99),
+                                             (siglas.get(p) or p).lower()))
 
     grupos_tarefas = []
-    for prefix in sorted_prefixes:
-        tasks_ordenadas = sort_tasks(groups[prefix])
+    for prefix in prefixos:
+        area_nome, area_cor = AREAS.get(area_da_sigla.get(prefix, ""), ("Outros", "lightyellow"))
         tasks_formatadas = []
 
-        for task in tasks_ordenadas:
+        for task in sort_tasks(groups[prefix]):
             descricao = descricao_da_tarefa(task["codigo"], task)
 
             related = [
                 i for i in issues
-                if i["codigo"].startswith(task["codigo"])
+                if i["codigo"].rsplit("-", 1)[0] == task["codigo"]
                 and i.get("status") is True
             ]
-
-            badge = f"{len(related)} pendência(s)" if related else ""
-            tem_documentacao = converter_md_para_html(task["codigo"])
 
             pendencias_formatadas = [
                 {
@@ -671,25 +645,30 @@ def preparar_grupos_tarefas(tasks, issues):
                 for issue in sorted(related, key=lambda i: i.get("numero") or 0)
             ]
 
-            responsaveis_str = "; ".join(responsaveis_da_tarefa(task))
-            estagiarios_str = "; ".join(estagiarios_da_tarefa(task))
+            responsaveis = responsaveis_da_tarefa(task)
+            resumo = texto_puro(descricao, limite=160)
+            titulo = task.get("titulo", "")
 
             tasks_formatadas.append({
                 "codigo": task["codigo"],
-                "titulo": task.get("titulo", ""),
-                "peso": task.get("peso", ""),
-                "responsaveis_str": responsaveis_str,
-                "estagiarios_str": estagiarios_str,
+                "titulo": titulo,
+                "responsaveis": responsaveis,
+                "responsaveis_str": "; ".join(responsaveis),
+                "resumo": resumo,
                 "descricao_html": latex_to_html(descricao),
-                "badge": badge,
-                "tem_documentacao": tem_documentacao,
-                "pendencias": pendencias_formatadas
+                "tem_documentacao": converter_md_para_html(task["codigo"]),
+                "github": task.get("github", ""),
+                "pendencias": pendencias_formatadas,
+                "busca": " ".join([task["codigo"], titulo, " ".join(responsaveis), resumo]),
             })
 
         grupos_tarefas.append({
             "prefix": prefix,
             "significado": siglas.get(prefix, ""),
-            "tasks": tasks_formatadas
+            "area": area_nome,
+            "cor": area_cor,
+            "pendencias": sum(len(t["pendencias"]) for t in tasks_formatadas),
+            "tasks": tasks_formatadas,
         })
 
     return grupos_tarefas
@@ -786,11 +765,9 @@ def preparar_dashboard(tasks, all_issues):
 
     def pessoa(nome):
         if nome not in stats:
-            p = pessoas.get(nome, {})
             stats[nome] = {
                 "nome": nome,
-                "vinculo": {"servidor": "Servidor(a)", "estagiario": "Estagiário(a)"}.get(p.get("vinculo"), "—"),
-                "atividades": 0, "peso": 0, "atividades_estagio": 0,
+                "atividades": 0,
                 "abertas": 0, "resolvidas": 0, "tempos": [], "idades_abertas": [],
             }
         return stats[nome]
@@ -801,11 +778,7 @@ def preparar_dashboard(tasks, all_issues):
     for t in tasks:
         for r in responsaveis_da_tarefa(t):
             if r not in NAO_PESSOAS:
-                s = pessoa(r)
-                s["atividades"] += 1
-                s["peso"] += t.get("peso", 0) or 0
-        for e in estagiarios_da_tarefa(t):
-            pessoa(e)["atividades_estagio"] += 1
+                pessoa(r)["atividades"] += 1
     for i in abertas:
         if i["responsavel"] not in NAO_PESSOAS:
             s = pessoa(i["responsavel"])
@@ -953,12 +926,8 @@ def preparar_acompanhamento(tasks, all_issues):
         for r in resp:
             if r not in NAO_PESSOAS:
                 atividades[r].append({"codigo": t["codigo"], "titulo": t.get("titulo", ""),
-                                      "peso": t.get("peso", 0) or 0, "unico": len(resp) == 1,
+                                      "unico": len(resp) == 1,
                                       "papel": "responsável"})
-        for e in estagiarios_da_tarefa(t):
-            atividades[e].append({"codigo": t["codigo"], "titulo": t.get("titulo", ""),
-                                  "peso": t.get("peso", 0) or 0, "unico": False,
-                                  "papel": "estagiário(a)"})
 
     nomes = [n for n, p in pessoas.items() if p["ativo"]]
     for n in list(atividades) + [i["responsavel"] for i in abertas]:
@@ -978,7 +947,6 @@ def preparar_acompanhamento(tasks, all_issues):
             "id": slug(nome),
             "vinculo": p.get("vinculo", ""),
             "local": p.get("local", ""),
-            "peso": sum(a["peso"] for a in ativs if a["papel"] == "responsável"),
             "unicas": sum(1 for a in ativs if a["unico"]),
             "resolvidas_total": sum(1 for i in resolvidas if i["responsavel"] == nome),
             "atividades": ativs,
@@ -986,9 +954,6 @@ def preparar_acompanhamento(tasks, all_issues):
                               "data_fechamento": i["data_fechamento"], "dias": i["dias"]} for i in res90],
         })
     lista_pessoas.sort(key=lambda x: x["nome"])
-
-    pesos = [x["peso"] for x in lista_pessoas if x["vinculo"] == "servidor" and x["peso"]]
-    media_peso = (sum(pesos) / len(pesos)) if pesos else 0
 
     # maior número de issue já usado em cada tarefa (abertas e fechadas), para prever códigos novos
     ultimo = {}
@@ -1000,10 +965,9 @@ def preparar_acompanhamento(tasks, all_issues):
     dados = {
         "hoje": hoje.isoformat(),
         "ultimo": ultimo,
-        "media_peso": round(media_peso, 1),
         "pessoas": lista_pessoas,
         "tarefas": [{"codigo": t["codigo"], "titulo": t.get("titulo", ""),
-                     "pessoas": [n for n in responsaveis_da_tarefa(t) + estagiarios_da_tarefa(t)
+                     "pessoas": [n for n in responsaveis_da_tarefa(t)
                                  if n not in NAO_PESSOAS]}
                     for t in sorted(tasks, key=lambda t: t["codigo"])],
         "issues": [{"codigo": i["codigo"], "numero": i["numero"], "tarefa": i["task_codigo"], "descricao": i["descricao"],
@@ -1093,11 +1057,10 @@ def preparar_organograma(tasks, issues):
                 "nome": t["codigo"],
                 "titulo": t.get("titulo", ""),
                 "responsaveis": responsaveis_da_tarefa(t),
-                "estagiarios": estagiarios_da_tarefa(t),
-                "peso": t.get("peso", ""),
                 "pendencias": abertas.get(t["codigo"], 0),
                 "descricao": texto_puro(descricao),
                 "documentacao": os.path.exists(os.path.join("content", "documentation", f"{t['codigo']}.md")),
+                "github": t.get("github", ""),
             })
         filhos_area[area].append({
             "tipo": "sigla", "nome": prefix, "titulo": significado,
@@ -1198,16 +1161,43 @@ def gerar_pagina_github():
 def generate_html(tasks, issues, tutoriais, relatorios, acomp):
     siglas = load_siglas()
     responsaveis_summary = preparar_responsavel_summary(tasks)
-    estagiarios_summary = preparar_estagiario_summary(tasks)
     grupos_tarefas = preparar_grupos_tarefas(tasks, issues)
+
+    # a lista por pessoa usa os mesmos cards da lista de tarefas
+    info = {t["codigo"]: {**t, "cor": g["cor"], "grupo": g["significado"] or g["prefix"]}
+            for g in grupos_tarefas for t in g["tasks"]}
+    # pendências da pessoa = issues abertas atribuídas a ela, em qualquer tarefa ativa (mesmo número
+    # do acompanhamento); tarefas em que ela tem issue sem ser responsável entram no fim, marcadas
+    def minhas(codigo, nome):
+        return sum(1 for i in info[codigo]["pendencias"] if i["responsavel"] == nome)
+
+    for resp in responsaveis_summary:
+        proprias = [t["codigo"] for t in resp["tarefas"] if t["codigo"] in info]
+        de_outros = [c for c in info if c not in proprias and minhas(c, resp["nome"])]
+        resp["tarefas"] = (
+            [{**info[c], "minhas": minhas(c, resp["nome"]), "so_issue": False} for c in proprias]
+            + [{**info[c], "minhas": minhas(c, resp["nome"]), "so_issue": True} for c in de_outros]
+        )
+        resp["pendencias"] = sum(t["minhas"] for t in resp["tarefas"])
+        resp["n_tarefas"] = len(proprias)
+
+    total_github = sum(1 for t in tasks if t.get("github"))
+    contagem_github = {
+        "total": len(tasks),
+        "github": total_github,
+        "fora": len(tasks) - total_github,
+        "pendencias": sum(g["pendencias"] for g in grupos_tarefas),
+        "com_pendencias": sum(1 for g in grupos_tarefas for t in g["tasks"] if t["pendencias"]),
+        "pessoas": sum(1 for r in responsaveis_summary if r["nome"] not in ("Vago", "Não definido")),
+    }
 
     template = jinja_env.get_template("index.html")
     return template.render(
+        contagem_github=contagem_github,
         tutoriais=tutoriais,
         relatorios=relatorios,
         acomp=acomp,
         responsaveis_summary=responsaveis_summary,
-        estagiarios_summary=estagiarios_summary,
         grupos_tarefas=grupos_tarefas,
         organograma_json=preparar_organograma(tasks, issues),
     )

@@ -1,49 +1,59 @@
+{# Lista compacta de tarefas da home: um grupo por sigla, um card por tarefa.
+   O detalhe completo de cada tarefa fica num <template> e abre num <dialog> (assets/js/home.js). #}
 {% for grupo in grupos_tarefas %}
-<h2 class="prefix-title" id="{{ grupo.prefix }}">{{ grupo.significado or grupo.prefix }} <a href="#top" class="top-link">(voltar ao topo)</a></h2>
-
-<div class="mb-2">
-    <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle-group="{{ grupo.prefix }}" data-open="1">Expandir todas</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" data-toggle-group="{{ grupo.prefix }}" data-open="0">Recolher todas</button>
-</div>
-
-{% for task in grupo.tasks %}
-<details class="card shadow-sm task-card" id="{{ task.codigo }}" data-group="{{ grupo.prefix }}">
-<summary class="card-header task-summary">
-    <span class="fw-bold">{{ task.titulo }}</span>
-    {% if task.badge %} <span class="badge bg-danger">{{ task.badge }}</span>{% endif %}
-    <span class="task-meta text-muted">{{ task.responsaveis_str }}{% if task.estagiarios_str %} · {{ task.estagiarios_str }}{% endif %}</span>
-</summary>
-<div class="card-body">
-{% if task.tem_documentacao %}
-<p><a href="documentation/{{ task.codigo }}.html" class="text-decoration-none fw-bold text-success" target="_blank">📘 Documentação</a></p>
-{% endif %}
-
-<table class="table table-sm">
-<tr><th style="width:120px;">Peso</th><td>{{ task.peso }}</td></tr>
-<tr><th>Responsável(is)</th><td>{{ task.responsaveis_str }}</td></tr>
-{% if task.estagiarios_str %}<tr><th>Estagiário(a)</th><td>{{ task.estagiarios_str }}</td></tr>{% endif %}
-</table>
-
-<div class="mt-3 descricao-tarefa">
-{{ task.descricao_html | safe }}
-</div>
-
-{% if task.pendencias %}
-<hr><strong>Pendências:</strong>
-{% for issue in task.pendencias %}
-<div class="issue-item">
-<strong>#{{ issue.numero }}</strong>{% if issue.responsavel %} <span class="text-muted">· 👤 {{ issue.responsavel }}</span>{% endif %}<br>
-{{ issue.descricao_html | safe }}
-{% if issue.comentarios %}
-<ul class="comentarios">
-{% for c in issue.comentarios %}<li><span class="text-muted">💬 {{ c.data }}</span> {{ c.texto }}</li>{% endfor %}
-</ul>
-{% endif %}
-</div>
-{% endfor %}
-{% endif %}
-
-</div>
-</details>
-{% endfor %}
+<section class="grupo" id="{{ grupo.prefix }}" style="--cor: {{ grupo.cor }}">
+    <header class="grupo-cab">
+        <h3>{{ grupo.significado or grupo.prefix }}</h3>
+        <span class="area-pill">{{ grupo.area }}</span>
+        <span class="grupo-n"><span class="vis">{{ grupo.tasks|length }}</span> tarefa(s)</span>
+        {% if grupo.pendencias %}<span class="pend-pill" title="Pendências abertas no grupo">{{ grupo.pendencias }} pendência(s)</span>{% endif %}
+        <a href="#top" class="topo">↑ topo</a>
+    </header>
+    <div class="tiles">
+    {% for task in grupo.tasks %}
+        <article class="tile{{ ' tem-pend' if task.pendencias }}" id="{{ task.codigo }}" tabindex="0"
+                 data-github="{{ '1' if task.github else '0' }}" data-pend="{{ task.pendencias|length }}"
+                 data-resp="{{ task.responsaveis|join('|') }}" data-busca="{{ task.busca }}">
+            <div class="tile-cab">
+                <a class="tile-tit" href="#{{ task.codigo }}" title="{{ task.titulo }}">{{ task.titulo }}</a>
+                <span class="tile-icones">
+                    {% if task.pendencias %}<span class="pend-pill" title="{{ task.pendencias|length }} pendência(s) aberta(s)">{{ task.pendencias|length }}</span>{% endif %}
+                    {% if task.tem_documentacao %}<a href="documentation/{{ task.codigo }}.html" target="_blank" rel="noopener" class="ic" title="Documentação">📘</a>{% endif %}
+                    {% if task.github %}<a href="{{ task.github }}" target="_blank" rel="noopener" class="ic ic-gh" title="Abrir {{ task.github }}"><svg aria-hidden="true"><use href="#ic-github"/></svg></a>{% endif %}
+                </span>
+            </div>
+            {% if task.resumo and task.resumo != task.titulo %}<p class="tile-resumo">{{ task.resumo }}</p>{% endif %}
+            <div class="tile-resp">
+                {% for r in task.responsaveis %}<span class="resp{{ ' vago' if r == 'Vago' }}">{{ r }}</span>{% else %}<span class="resp vago">sem responsável</span>{% endfor %}
+            </div>
+            <template class="tile-detalhe">
+                <div class="dlg-grupo" style="--cor: {{ grupo.cor }}">{{ grupo.significado or grupo.prefix }} · {{ grupo.area }}</div>
+                <h2 class="dlg-titulo">{{ task.titulo }}</h2>
+                <div class="dlg-meta">
+                    <span>👤 {{ task.responsaveis_str or "sem responsável" }}</span>
+                    {% if task.github %}<a href="{{ task.github }}" target="_blank" rel="noopener"><svg class="ic-inline" aria-hidden="true"><use href="#ic-github"/></svg> {{ task.github|replace("https://github.com/", "") }} ↗</a>{% endif %}
+                    {% if task.tem_documentacao %}<a href="documentation/{{ task.codigo }}.html" target="_blank" rel="noopener">📘 Documentação ↗</a>{% endif %}
+                </div>
+                <div class="descricao-tarefa">
+                {{ task.descricao_html | safe }}
+                </div>
+                {% if task.pendencias %}
+                <h3 class="dlg-sub">Pendências <span class="pend-pill">{{ task.pendencias|length }}</span></h3>
+                {% for issue in task.pendencias %}
+                <div class="issue-item">
+                    <div class="issue-cab"><strong>#{{ issue.numero }}</strong>{% if issue.responsavel %} <span class="text-muted">· 👤 {{ issue.responsavel }}</span>{% endif %}</div>
+                    {{ issue.descricao_html | safe }}
+                    {% if issue.comentarios %}
+                    <ul class="comentarios">
+                    {% for c in issue.comentarios %}<li><span class="text-muted">💬 {{ c.data }}</span> {{ c.texto }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% endif %}
+            </template>
+        </article>
+    {% endfor %}
+    </div>
+</section>
 {% endfor %}

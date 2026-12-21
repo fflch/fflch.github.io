@@ -187,7 +187,6 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
         <div class="small text-muted mb-1">Os responsáveis das issues marcadas entram automaticamente (🔗); marque outras pessoas se quiser.</div>
         <div class="atalhos">
             <button type="button" class="btn btn-sm btn-outline-secondary" data-marcar="servidor">+ Todos os servidores</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" data-marcar="estagiario">+ Todos os estagiários</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" data-marcar="nenhum">Limpar</button>
         </div>
         <div class="lista-check"><div class="pessoas-check" id="lista-pessoas"></div></div>
@@ -322,7 +321,7 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
         var a = autos(), h = "", grupo = null;
         var lista = D.pessoas.concat(listaPessoas().slice(nomesPessoas.length).map(function (n) { return { nome: n, vinculo: "" }; }));
         lista.forEach(function (p) {
-            var g = p.vinculo === "servidor" ? "Servidores" : (p.vinculo === "estagiario" ? "Estagiários" : "Outros");
+            var g = p.vinculo === "servidor" ? "Servidores" : "Outros";
             if (g !== grupo) { h += '<div class="grupo" style="grid-column:1/-1">' + g + "</div>"; grupo = g; }
             var marcado = (a[p.nome] && !removidos[p.nome]) || extras[p.nome];
             h += '<label><input type="checkbox" value="' + esc(p.nome) + '" data-vinculo="' + esc(p.vinculo) + '"'

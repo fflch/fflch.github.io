@@ -1,10 +1,9 @@
 {
   "status": true,
-  "peso": 1,
   "titulo": "fflch/wifi",
+  "github": "https://github.com/fflch/wifi",
   "responsaveis": [
     "Gilberto Vargas"
   ],
-  "estagiarios": [],
   "descricao": "Sistema web para gerenciamento de acesso à rede Wi-Fi de visitantes da FFLCH-USP"
 }

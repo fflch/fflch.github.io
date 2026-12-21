@@ -1,0 +1,9 @@
+{
+  "titulo": "uspdev/moodle-block_extensao",
+  "github": "https://github.com/uspdev/moodle-block_extensao",
+  "descricao": "Plugin do Moodle para os Cursos de Extensão USP.",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

@@ -18,7 +18,6 @@ inexistentes, arquivados ou com o nome escrito diferente.
 import difflib
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -28,12 +27,11 @@ from datetime import datetime, timezone
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
-from fflch_common import descricao_da_tarefa, responsaveis_da_tarefa  # noqa: E402
+from fflch_common import PADRAO_REPO, descricao_da_tarefa, responsaveis_da_tarefa  # noqa: E402
 
 TASKS_DIR = os.path.join(BASE_DIR, "content", "tasks")
 SAIDA = os.path.join(BASE_DIR, "content", "github.json")
 ORGS = ["fflch", "uspdev"]  # ordem de exibição
-PADRAO_REPO = re.compile(r"\b(fflch|uspdev)/([A-Za-z0-9_.-]+)", re.IGNORECASE)
 
 QUERY = """
 query($org: String!, $cursor: String) {

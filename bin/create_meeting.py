@@ -118,16 +118,15 @@ def escolher_participantes(sugeridos, iniciais=None):
         for n, nome in enumerate(pessoas, 1):
             print(f"  {'✓' if nome in marcados else ' '}[{n:02d}] {nome}  ({vinculo.get(nome) or '-'})"
                   + ("  🔗" if nome in sugeridos else ""))
-        print("\nNúmeros/faixas marcam ou desmarcam (ex: 3,5-8). Atalhos: s = + servidores · e = + estagiários · l = limpar")
+        print("\nNúmeros/faixas marcam ou desmarcam (ex: 3,5-8). Atalhos: s = + servidores · l = limpar")
         r = input("Enter confirma a seleção: ").strip().lower()
         if not r:
             if marcados:
                 return marcados
             print("Escolha ao menos um participante.")
             continue
-        if r in ("s", "e"):
-            v = "servidor" if r == "s" else "estagiario"
-            marcados += [n for n in pessoas if vinculo.get(n) == v and n not in marcados]
+        if r == "s":
+            marcados += [n for n in pessoas if vinculo.get(n) == "servidor" and n not in marcados]
         elif r == "l":
             marcados = []
         else:

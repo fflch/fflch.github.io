@@ -1,7 +1,6 @@
 {
-  "peso": 20,
   "titulo": "fflch/provisioner",
-  "estagiarios": [],
+  "github": "https://github.com/fflch/provisioner",
   "descricao": "pro010.html",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

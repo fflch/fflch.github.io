@@ -1,7 +1,8 @@
 {
   "numero": 27,
-  "status": true,
+  "status": false,
   "descricao": "Realizar migração dos sites hospedados no Aegir para a nova infraestrutura utilizando Ansible.",
   "data": "23/02/2026",
-  "responsavel": "Augusto César Freire Santiago"
+  "responsavel": "Augusto César Freire Santiago",
+  "data_fechamento": "20/12/2026"
 }

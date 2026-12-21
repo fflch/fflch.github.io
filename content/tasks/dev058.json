@@ -1,0 +1,9 @@
+{
+  "titulo": "fflch/moodle-theme_fflch",
+  "github": "https://github.com/fflch/moodle-theme_fflch",
+  "descricao": "Tema do Moodle da FFLCH.",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

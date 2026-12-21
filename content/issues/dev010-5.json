@@ -1,0 +1,7 @@
+{
+  "numero": 89,
+  "status": true,
+  "descricao": "Deixar o sistema rápido e permitir o acesso mesmo com a fechadura fora do ar: quando ela voltar a ligar, sincroniza (lógica assíncrona).",
+  "data": "20/12/2026",
+  "responsavel": "Ricardo Fontoura"
+}

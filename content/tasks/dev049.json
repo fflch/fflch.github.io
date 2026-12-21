@@ -1,0 +1,9 @@
+{
+  "titulo": "fflch/docentes",
+  "github": "https://github.com/fflch/docentes",
+  "descricao": "Lista os docentes da unidade por departamento e dá a cada docente um site próprio.",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

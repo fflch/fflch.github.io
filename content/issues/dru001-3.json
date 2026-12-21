@@ -1,7 +1,13 @@
 {
   "numero": 43,
   "status": true,
-  "descricao": "Subir o core do drupal para 9.5, php para 8.1 e drush para 10/11 ainda usando ansible",
+  "descricao": "Subir o Drupal para a versão 12 e passar tudo para Docker.",
   "data": "20/07/2026",
-  "responsavel": "Augusto César Freire Santiago"
+  "responsavel": "Augusto César Freire Santiago",
+  "comentarios": [
+    {
+      "data": "20/12/2026",
+      "texto": "Descrição atualizada. Anterior: Subir o core do drupal para 9.5, php para 8.1 e drush para 10/11 ainda usando ansible"
+    }
+  ]
 }

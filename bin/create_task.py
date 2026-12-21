@@ -7,7 +7,7 @@ import re
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
-from fflch_common import load_pessoas, oferecer_aviso_email, aviso_tarefa  # noqa: E402
+from fflch_common import load_pessoas, oferecer_aviso_email, aviso_tarefa, github_da_tarefa  # noqa: E402
 
 SIGLAS_CSV = os.path.join(BASE_DIR, "content", "siglas.csv")
 TASKS_DIR = os.path.join(BASE_DIR, "content", "tasks")
@@ -88,18 +88,15 @@ def main():
 
     print()
 
-    peso = input("Peso (default 1): ").strip() or "1"
     titulo = input("Título: ").strip()
     responsaveis = escolher_pessoas("Responsáveis (servidores)", "servidor")
-    estagiarios = escolher_pessoas("Estagiários(as)", "estagiario")
     descricao = input("\nDescrição (pode colar LaTeX): ").strip()
 
     data = {
         "status": True,
-        "peso": int(peso),
         "titulo": titulo,
+        "github": github_da_tarefa(titulo),
         "responsaveis": responsaveis,
-        "estagiarios": [{"nome": n, "ativo": True} for n in estagiarios],
         "descricao": descricao
     }
 
@@ -110,7 +107,6 @@ def main():
     print(f"\n✔ Tarefa criada: {titulo}")
 
     papel = {n: "responsável" for n in responsaveis}
-    papel.update({n: "estagiário(a)" for n in estagiarios if n not in papel})
     oferecer_aviso_email(list(papel), lambda n: aviso_tarefa(n, codigo, titulo, papel[n]))
 
 

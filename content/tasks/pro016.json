@@ -1,7 +1,6 @@
 {
-  "peso": 1,
   "titulo": "uspdev/ansible-role-sssd-ldap",
-  "estagiarios": [],
+  "github": "https://github.com/uspdev/ansible-role-sssd-ldap",
   "descricao": "O projeto uspdev/ansible-role-sssd-ldap configura o cliente LDAP com autenticação via SSSD. As atividades constantes relacionadas a este projeto são: \\bigskip\\begin{itemize} \\item Atualização da role para versões mais recentes do Ansible e do Debian; \\end{itemize}",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

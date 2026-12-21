@@ -1,7 +1,8 @@
 {
   "numero": 17,
-  "status": true,
+  "status": false,
   "descricao": "Implementar queries de listagem do replicado para mongodb.",
   "data": "20/02/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "data_fechamento": "20/12/2026"
 }

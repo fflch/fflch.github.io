@@ -4,20 +4,111 @@
 
 {% block extra_head %}
 <style>
-body { padding: 32px 16px; background: #fff; }
+:root {
+    --surface: #fcfcfb; --surface-2: #f2f2f0; --border: #deddd8; --grid: #ebeae6;
+    --text-secondary: #52514e; --text-muted: #7a7974; --accent: #2a78d6; --accent-bg: #e6f0fb;
+    --ok-bg: #e3f0e6; --ok-fg: #1f6b35; --warn-bg: #fbeee2; --warn-fg: #9a4a12; --bad-bg: #fbe4e2; --bad-fg: #a12a22;
+}
+body { padding: 32px 16px; background: var(--surface); }
 .wrap { max-width: 1300px; margin: 0 auto; }
-.filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
-.filtros .form-control, .filtros .form-select { min-width: 160px; }
-table.res td, table.res th { font-size: .88rem; vertical-align: top; }
-table.res th { white-space: nowrap; cursor: pointer; user-select: none; }
-table.res th.asc::after { content: " ▲"; font-size: .7em; }
-table.res th.desc::after { content: " ▼"; font-size: .7em; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-td.data { white-space: nowrap; }
+.wrap a { color: var(--accent); text-decoration: none; }
+.wrap a:hover { text-decoration: underline; }
+h1 { font-size: 1.8rem; margin-bottom: 2px; }
+.sub { color: var(--text-secondary); font-size: .9rem; margin-bottom: 1.25rem; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.25rem; }
+.kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+.kpi .v { font-size: 2rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi .v small { font-size: .9rem; font-weight: 600; color: var(--text-secondary); }
+.kpi .l { color: var(--text-secondary); font-size: .88rem; font-weight: 600; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; padding: 12px 14px; margin-bottom: 14px;
+           background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+.filtros label { color: var(--text-muted); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+.filtros .form-control, .filtros .form-select { min-width: 150px; }
+.filtros #f-texto { min-width: 240px; }
+.filtros .limpar { border: 0; background: none; color: var(--accent); font-size: .85rem; padding: 4px 0; }
+
+.card-table { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+              box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04); }
+.scroll { overflow: auto; max-height: calc(100vh - 120px); }
+table.res { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .88rem; margin: 0; }
+table.res th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); color: var(--text-muted);
+               font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+               padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; }
+table.res th:not([data-sort]) { cursor: default; }
+table.res th[data-sort]:hover { color: #111; }
+table.res th.asc::after { content: " ▲"; font-size: .8em; }
+table.res th.desc::after { content: " ▼"; font-size: .8em; }
+table.res td { padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.res tbody tr:hover td { background: #f8f8f6; }
+table.res tbody tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.data { white-space: nowrap; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.numero { display: inline-block; font-weight: 700; font-size: .78rem; padding: 1px 7px; border-radius: 6px; background: var(--accent-bg); color: var(--accent); }
+.ativ { font-weight: 600; }
+.ativ.encerrada { color: var(--text-muted); font-weight: 500; }
+.pessoa { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.avatar { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; flex: none;
+          background: var(--accent-bg); color: #1f4e8c; font-size: .66rem; font-weight: 700; }
+.pessoa.nenhum { color: var(--text-muted); }
+.pessoa.nenhum .avatar { background: var(--surface-2); color: var(--text-muted); }
+.desc { color: #333; line-height: 1.4; min-width: 280px; }
+.dias { display: inline-block; min-width: 38px; text-align: center; padding: 1px 8px; border-radius: 999px; font-weight: 600; font-size: .78rem; }
+.dias.rapida { background: var(--ok-bg); color: var(--ok-fg); }
+.dias.media { background: var(--warn-bg); color: var(--warn-fg); }
+.dias.lenta { background: var(--bad-bg); color: var(--bad-fg); }
+.legenda { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .8rem; color: var(--text-muted); margin: 0 0 8px; }
+.vazio { padding: 40px; text-align: center; color: var(--text-muted); }
+
+.print-only { display: none; }
+
+/* ---------- Impressão / PDF: identidade visual FFLCH-USP ---------- */
+@page {
+    size: A4 landscape;
+    margin: 12mm 12mm 14mm;
+    /* margens próprias no topo e no rodapé: o Chrome deixa de imprimir data, título e endereço da página por cima */
+    @top-left { content: "Relatório de issues resolvidas"; font: 8pt system-ui, sans-serif; color: #6b7590; }
+    @top-right { content: "FFLCH-USP · Seção de Informática"; font: 8pt system-ui, sans-serif; color: #6b7590; }
+    @bottom-left { content: "TI FFLCH-USP"; font: 8pt system-ui, sans-serif; color: #6b7590; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt system-ui, sans-serif; color: #6b7590; }
+}
 @media print {
-    .no-print { display: none !important; }
-    body { padding: 0; }
-    table.res td, table.res th { font-size: .75rem; }
+    :root { --fflch: #042e6f; --fflch-claro: #e8edf6; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print, .wrap > h1, .wrap > .sub { display: none !important; }
+    .print-only { display: block; }
+    body { padding: 0; background: #fff; font-size: 9pt; color: #1b2233; }
+    .wrap { max-width: none; }
+
+    .rel-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 3px solid var(--fflch); }
+    .rel-cab img { height: 15mm; }
+    .rel-inst { text-align: right; color: var(--fflch); line-height: 1.35; font-size: 8.5pt; }
+    .rel-inst strong { font-size: 10pt; }
+    .rel-titulo { margin: 10px 0 2px; font-size: 17pt; font-weight: 700; color: var(--fflch); }
+    .rel-meta { color: #4a5470; font-size: 8.5pt; margin-bottom: 10px; }
+    .rel-meta b { color: #1b2233; }
+
+    .kpis { grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi { background: var(--fflch-claro); border: 0; border-left: 4px solid var(--fflch); border-radius: 4px; padding: 6px 10px; }
+    .kpi .v { font-size: 15pt; color: var(--fflch); }
+    .kpi .v small { color: var(--fflch); }
+    .kpi .l { font-size: 8pt; color: #4a5470; }
+
+    .card-table { box-shadow: none; border: 0; border-radius: 0; overflow: visible; }
+    .scroll { max-height: none; overflow: visible; }
+    table.res { font-size: 8pt; border-collapse: collapse; }
+    table.res thead { display: table-header-group; }
+    table.res th { position: static; background: var(--fflch); color: #fff; font-size: 7pt; padding: 5px 6px; border: 0; }
+    table.res th.asc::after, table.res th.desc::after { content: ""; }
+    table.res td { padding: 4px 6px; border-bottom: 1px solid #d9dfeb; }
+    table.res tbody tr:nth-child(even) td { background: #f5f7fb; }
+    table.res tr { break-inside: avoid; page-break-inside: avoid; }
+    .numero { background: none; color: var(--fflch); padding: 0; font-size: 8pt; }
+    .ativ, .wrap a.ativ { color: var(--fflch); text-decoration: none; }
+    .avatar { display: none; }
+    .desc { min-width: 0; }
+    .dias { font-size: 7.5pt; padding: 0 6px; min-width: 0; }
 }
 </style>
 {% endblock %}
@@ -25,23 +116,39 @@ td.data { white-space: nowrap; }
 {% block content %}
 <div class="wrap">
 <p class="no-print"><a href="index.html">← Voltar ao planejamento</a> · <a href="dashboard.html">Dashboard</a></p>
+<header class="print-only">
+    <div class="rel-cab">
+        <img src="assets/fflch-logo.png" alt="FFLCH">
+        <div class="rel-inst"><strong>Universidade de São Paulo</strong><br>
+            Faculdade de Filosofia, Letras e Ciências Humanas<br>Seção de Informática · TI FFLCH</div>
+    </div>
+    <div class="rel-titulo">Relatório de issues resolvidas</div>
+    <div class="rel-meta">Gerado em <b>{{ data_hoje }}</b> · <span id="print-filtros">sem filtros: todas as issues resolvidas</span></div>
+</header>
 <h1>Issues resolvidas</h1>
-<p class="text-muted">Relatório gerado em {{ data_hoje }}. Inclui issues de atividades já encerradas.</p>
+<div class="sub">Relatório gerado em {{ data_hoje }}. Inclui issues de atividades já encerradas. Os números abaixo acompanham os filtros.</div>
+
+<div class="kpis">
+    <div class="kpi"><div class="v" id="k-total">{{ issues|length }}</div><div class="l">issues resolvidas</div></div>
+    <div class="kpi"><div class="v"><span id="k-media">—</span> <small>dias</small></div><div class="l">tempo médio de resolução</div></div>
+    <div class="kpi"><div class="v"><span id="k-mediana">—</span> <small>dias</small></div><div class="l">mediana de resolução</div></div>
+    <div class="kpi"><div class="v" id="k-pessoas">—</div><div class="l">responsáveis</div></div>
+</div>
 
 <div class="filtros no-print">
     <div>
-        <label class="form-label small mb-0" for="f-texto">Buscar</label>
-        <input id="f-texto" class="form-control form-control-sm" type="search" placeholder="código, atividade, descrição...">
+        <label class="form-label mb-1" for="f-texto">Buscar</label>
+        <input id="f-texto" class="form-control form-control-sm" type="search" placeholder="número, atividade, descrição…">
     </div>
     <div>
-        <label class="form-label small mb-0" for="f-pessoa">Responsável</label>
+        <label class="form-label mb-1" for="f-pessoa">Responsável</label>
         <select id="f-pessoa" class="form-select form-select-sm">
             <option value="">Todos</option>
             {% for p in pessoas %}<option>{{ p }}</option>{% endfor %}
         </select>
     </div>
     <div>
-        <label class="form-label small mb-0" for="f-ano">Ano de fechamento</label>
+        <label class="form-label mb-1" for="f-ano">Ano de fechamento</label>
         <select id="f-ano" class="form-select form-select-sm">
             <option value="">Todos</option>
             {% for a in anos %}<option>{{ a }}</option>{% endfor %}
@@ -49,23 +156,27 @@ td.data { white-space: nowrap; }
         </select>
     </div>
     <div>
-        <label class="form-label small mb-0" for="f-de">Fechada de</label>
+        <label class="form-label mb-1" for="f-de">Fechada de</label>
         <input id="f-de" class="form-control form-control-sm" type="date">
     </div>
     <div>
-        <label class="form-label small mb-0" for="f-ate">até</label>
+        <label class="form-label mb-1" for="f-ate">até</label>
         <input id="f-ate" class="form-control form-control-sm" type="date">
     </div>
+    <button id="f-limpar" class="limpar" type="button" hidden>Limpar filtros</button>
     <div class="ms-auto d-flex gap-2">
         <button id="btn-csv" class="btn btn-sm btn-outline-primary" type="button">Exportar CSV</button>
         <button class="btn btn-sm btn-outline-secondary" type="button" onclick="window.print()">Imprimir / PDF</button>
     </div>
 </div>
 
-<p><strong id="contador">{{ issues|length }}</strong> issue(s) <span id="tempo-medio" class="text-muted"></span></p>
+<div class="legenda no-print"><span>Dias para resolver:</span>
+    <span class="dias rapida">≤ 30</span><span class="dias media">31–90</span><span class="dias lenta">&gt; 90</span>
+    <span class="ms-auto">clique nos cabeçalhos para ordenar</span></div>
 
-<div class="table-responsive">
-<table class="table table-sm table-striped res" id="tabela">
+<div class="card-table">
+<div class="scroll">
+<table class="res" id="tabela">
 <thead>
 <tr>
     <th data-sort="num">#</th>
@@ -74,25 +185,29 @@ td.data { white-space: nowrap; }
     <th>Descrição</th>
     <th data-sort="date">Abertura</th>
     <th data-sort="date">Fechamento</th>
-    <th data-sort="num">Dias</th>
+    <th data-sort="num" class="num">Dias</th>
 </tr>
 </thead>
 <tbody>
 {% for i in issues %}
-<tr data-pessoa="{{ i.responsavel or 'Não atribuído' }}"
+{% set nome = i.responsavel or "Não atribuído" %}
+{% set partes = nome.split() %}
+<tr data-pessoa="{{ nome }}"
     data-fech="{{ i.fechamento.isoformat() if i.fechamento else '' }}"
     data-dias="{{ i.dias if i.dias is not none else '' }}">
-    <td class="num" data-v="{{ i.numero or 0 }}">#{{ i.numero }}</td>
-    <td>{% if i.task_ativa %}<a href="index.html#{{ i.task_codigo }}">{{ i.titulo_task }}</a>{% else %}{{ i.titulo_task }}{% endif %}</td>
-    <td>{{ i.responsavel or "Não atribuído" }}</td>
-    <td>{{ i.descricao }}</td>
+    <td data-v="{{ i.numero or 0 }}"><span class="numero">#{{ i.numero }}</span></td>
+    <td>{% if i.task_ativa %}<a class="ativ" href="index.html#{{ i.task_codigo }}">{{ i.titulo_task }}</a>{% else %}<span class="ativ encerrada" title="Atividade encerrada">{{ i.titulo_task }}</span>{% endif %}</td>
+    <td data-csv="{{ nome }}" data-v="{{ nome }}"><span class="pessoa{{ ' nenhum' if not i.responsavel }}"><span class="avatar" aria-hidden="true">{{ partes[0][0] }}{{ partes[-1][0] if partes|length > 1 }}</span>{{ nome }}</span></td>
+    <td class="desc">{{ i.descricao }}</td>
     <td class="data" data-v="{{ i.abertura.isoformat() if i.abertura else '' }}">{{ i.data }}</td>
     <td class="data" data-v="{{ i.fechamento.isoformat() if i.fechamento else '' }}">{{ i.data_fechamento or "—" }}</td>
-    <td class="num" data-v="{{ i.dias if i.dias is not none else -1 }}">{{ i.dias if i.dias is not none else "—" }}</td>
+    <td class="num" data-v="{{ i.dias if i.dias is not none else -1 }}">{% if i.dias is not none %}<span class="dias {{ 'rapida' if i.dias <= 30 else 'media' if i.dias <= 90 else 'lenta' }}">{{ i.dias }}</span>{% else %}<span class="text-muted">—</span>{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>
 </table>
+<div class="vazio" id="vazio" hidden>Nenhuma issue com esses filtros.</div>
+</div>
 </div>
 </div>
 {% endblock %}
@@ -122,14 +237,32 @@ td.data { white-space: nowrap; }
             r.style.display = ok ? '' : 'none';
         });
         var vis = visiveis();
-        document.getElementById('contador').textContent = vis.length;
-        var dias = vis.map(function (r) { return r.dataset.dias; }).filter(function (d) { return d !== ''; }).map(Number);
-        document.getElementById('tempo-medio').textContent = dias.length
-            ? '· tempo médio de resolução: ' + (dias.reduce(function (a, b) { return a + b; }, 0) / dias.length).toFixed(1)
-              + ' dias (' + dias.length + ' com datas)'
-            : '';
+        document.getElementById('k-total').textContent = vis.length;
+        var dias = vis.map(function (r) { return r.dataset.dias; }).filter(function (d) { return d !== ''; })
+                      .map(Number).sort(function (a, b) { return a - b; });
+        var media = dias.length ? dias.reduce(function (a, b) { return a + b; }, 0) / dias.length : null;
+        var meio = Math.floor(dias.length / 2);
+        var mediana = !dias.length ? null : dias.length % 2 ? dias[meio] : (dias[meio - 1] + dias[meio]) / 2;
+        document.getElementById('k-media').textContent = media === null ? '—' : media.toFixed(1).replace('.', ',');
+        document.getElementById('k-mediana').textContent = mediana === null ? '—' : String(mediana).replace('.', ',');
+        var pessoas = {};
+        vis.forEach(function (r) { if (r.dataset.pessoa !== 'Não atribuído') pessoas[r.dataset.pessoa] = 1; });
+        document.getElementById('k-pessoas').textContent = Object.keys(pessoas).length;
+        document.getElementById('vazio').hidden = vis.length > 0;
+        var desc = [];
+        if (fPessoa.value) desc.push('responsável: <b>' + fPessoa.value + '</b>');
+        if (fAno.value) desc.push('ano de fechamento: <b>' + (fAno.value === 'sem-data' ? 'sem data' : fAno.value) + '</b>');
+        function br(d) { return d.split('-').reverse().join('/'); }
+        if (fDe.value || fAte.value) desc.push('fechadas ' + (fDe.value ? 'de <b>' + br(fDe.value) + '</b> ' : '') + (fAte.value ? 'até <b>' + br(fAte.value) + '</b>' : ''));
+        if (fTexto.value) desc.push('busca: <b>' + fTexto.value.replace(/[<>&]/g, '') + '</b>');
+        document.getElementById('print-filtros').innerHTML = desc.length ? 'Filtros: ' + desc.join(' · ') : 'sem filtros: todas as issues resolvidas';
+        document.getElementById('f-limpar').hidden = !(fTexto.value || fPessoa.value || fAno.value || fDe.value || fAte.value);
     }
     [fTexto, fPessoa, fAno, fDe, fAte].forEach(function (el) { el.addEventListener('input', filtrar); });
+    document.getElementById('f-limpar').addEventListener('click', function () {
+        [fTexto, fPessoa, fAno, fDe, fAte].forEach(function (el) { el.value = ''; });
+        filtrar();
+    });
     filtrar();
 
     // Ordenação
@@ -144,7 +277,7 @@ td.data { white-space: nowrap; }
                 var ca = a.cells[idx], cb = b.cells[idx], r;
                 if (tipo === 'num') r = parseFloat(ca.dataset.v) - parseFloat(cb.dataset.v);
                 else if (tipo === 'date') r = (ca.dataset.v || '').localeCompare(cb.dataset.v || '');
-                else r = ca.textContent.localeCompare(cb.textContent, 'pt');
+                else r = (ca.dataset.v || ca.textContent).trim().localeCompare((cb.dataset.v || cb.textContent).trim(), 'pt');
                 return asc ? r : -r;
             });
             linhas.forEach(function (r) { tabela.tBodies[0].appendChild(r); });
@@ -156,7 +289,7 @@ td.data { white-space: nowrap; }
         function esc(v) { return '"' + String(v).replace(/"/g, '""').trim() + '"'; }
         var cab = Array.prototype.map.call(tabela.tHead.rows[0].cells, function (c) { return esc(c.textContent); });
         var corpo = visiveis().map(function (r) {
-            return Array.prototype.map.call(r.cells, function (c) { return esc(c.textContent.replace(/\s+/g, ' ')); }).join(',');
+            return Array.prototype.map.call(r.cells, function (c) { return esc(c.dataset.csv || c.textContent.replace(/\s+/g, ' ')); }).join(',');
         });
         var blob = new Blob(['﻿' + [cab.join(',')].concat(corpo).join('\n')], { type: 'text/csv;charset=utf-8' });
         var a = document.createElement('a');

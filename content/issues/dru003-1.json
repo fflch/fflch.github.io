@@ -1,7 +1,7 @@
 {
   "numero": 66,
   "status": true,
-  "descricao": "Tornar obrigatório o preenchimento do captcha antes do webform for renderizado",
+  "descricao": "Corrigir bug de quando já tem um captcha no webform como campo",
   "data": "14/10/2026",
-  "responsavel": "Augusto César Freire Santiago"
+  "responsavel": "Mônica Colacique"
 }

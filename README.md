@@ -11,7 +11,7 @@ Generate:
 Gestão de tarefas e issues (`bin/`):
 
     python3 bin/create_task.py     # nova atividade (pessoas escolhidas de content/pessoas.csv)
-    python3 bin/edit_task.py       # responsáveis/estagiários; marcar estagiário como inativo
+    python3 bin/edit_task.py       # adicionar/remover responsáveis
     python3 bin/create_issue.py    # nova issue (ajuda opcional do Claude na redação)
     python3 bin/edit_issue.py [N]      # editar descrição/responsável da issue #N (sem N: escolhe na lista)
     python3 bin/close_issue.py [N]     # fechar a issue #N (grava data_fechamento)
@@ -26,7 +26,7 @@ Gestão de tarefas e issues (`bin/`):
 Ao atribuir tarefa ou issue, os scripts perguntam se devem avisar a pessoa por
 e-mail (via `msmtp -a sti`, remetente fflchsti@usp.br).
 
-- `content/pessoas.csv`: cadastro de servidores e estagiários (nome completo, e-mail, vínculo).
+- `content/pessoas.csv`: cadastro de servidores (nome completo, e-mail, vínculo).
 - Reuniões: `content/meetings/AAAA-MM-DD-<titulo>.json` com `titulo`, `data`, `horario`, `participantes`,
   `issues` (códigos), `texto` e, quando houver, `email_enviado_em`, `cancelada_em`, `motivo_cancelamento`.
   Também podem ser criadas/editadas/canceladas em `docs/reunioes.html`: a página baixa um `mudancas-reuniao-*.json`
@@ -36,7 +36,6 @@ e-mail (via `msmtp -a sti`, remetente fflchsti@usp.br).
   Os códigos de tarefa (ex: `rat003`) também são internos: as páginas mostram o título.
 - Comentários de issue ficam no próprio JSON: `"comentarios": [{"data": "dd/mm/aaaa", "texto": "..."}]`.
   Podem ser feitos pelo terminal (`comment_issue.py`) ou pelo 💬 da página de acompanhamento (vão no arquivo de mudanças).
-- Estagiários nas tarefas: `{"nome": "...", "ativo": true}`; com `"ativo": false` não aparecem no site.
 - `content/siglas.csv`: sigla, significado e área (código de `AREAS` em generate_site.py); o organograma interativo da home mostra só siglas com atividade ativa.
 - Páginas geradas: `docs/dashboard.html` (estatísticas por pessoa) e `docs/issues-resolvidas.html` (relatório).
 

@@ -8,7 +8,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
 from fflch_common import (  # noqa: E402
-    responsaveis_da_tarefa, estagiarios_da_tarefa, redigir_descricao,
+    responsaveis_da_tarefa, redigir_descricao,
     oferecer_aviso_email, aviso_issue, proximo_numero_issue, com_numero, rotulo_issue,
 )
 
@@ -75,12 +75,12 @@ def carregar_task(nome_arquivo):
 
 
 def extrair_responsaveis(task_data):
-    """Funcionários + estagiários ativos da tarefa, sem duplicar."""
-    return list(dict.fromkeys(responsaveis_da_tarefa(task_data) + estagiarios_da_tarefa(task_data)))
+    """Responsáveis da tarefa, sem duplicar."""
+    return list(dict.fromkeys(responsaveis_da_tarefa(task_data)))
 
 
 def escolher_responsavel(lista):
-    print("\nResponsáveis disponíveis (funcionários + estagiários ativos):\n")
+    print("\nResponsáveis disponíveis:\n")
 
     for i, nome in enumerate(lista, 1):
         print(f"{i} - {nome}")
@@ -132,7 +132,7 @@ def main():
     responsaveis = extrair_responsaveis(task_data)
 
     if not responsaveis:
-        print("⚠ Task não possui responsáveis ou estagiários ativos.")
+        print("⚠ Task não possui responsáveis.")
         return
 
     print(f"\nTarefa selecionada: {titulo}")

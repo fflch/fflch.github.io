@@ -1,0 +1,9 @@
+{
+  "titulo": "fflch/dashboard",
+  "github": "https://github.com/fflch/dashboard",
+  "descricao": "Painéis de acompanhamento da FFLCH.",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

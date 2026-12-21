@@ -1,7 +1,13 @@
 {
   "numero": 56,
   "status": true,
-  "descricao": "Garantir 100% de cobertura dos métodos fakes nos sistema em laravel",
+  "descricao": "Criar dados fake para todos os métodos do replicado e uma GitHub Action que verifique se todos os métodos têm fake.",
   "data": "14/10/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "comentarios": [
+    {
+      "data": "20/12/2026",
+      "texto": "Descrição atualizada. Anterior: Garantir 100% de cobertura dos métodos fakes nos sistema em laravel"
+    }
+  ]
 }

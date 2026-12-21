@@ -1,7 +1,8 @@
 {
   "numero": 78,
-  "status": true,
+  "status": false,
   "descricao": "Implementar freeradius no sistema wifi mac-authorization - Gilberto",
   "data": "16/11/2026",
-  "responsavel": "Thiago Gomes Veríssimo"
+  "responsavel": "Gilberto Vargas",
+  "data_fechamento": "20/12/2026"
 }

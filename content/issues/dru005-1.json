@@ -1,7 +1,13 @@
 {
   "numero": 33,
   "status": true,
-  "descricao": "Implementar a opção de habilitar senha única em um webform para exigir autenticação no preenchimento do formulário (deve funcionar no drupal 9). Colocar na produção",
+  "descricao": "Validar o formulário com a Senha Única, com login no próprio formulário, para exigir autenticação no preenchimento. Colocar na produção.",
   "data": "24/02/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "comentarios": [
+    {
+      "data": "20/12/2026",
+      "texto": "Descrição atualizada. Anterior: Implementar a opção de habilitar senha única em um webform para exigir autenticação no preenchimento do formulário (deve funcionar no drupal 9). Colocar na produção"
+    }
+  ]
 }

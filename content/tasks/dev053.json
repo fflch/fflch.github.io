@@ -1,0 +1,9 @@
+{
+  "titulo": "fflch/incidentes-swarm",
+  "github": "https://github.com/fflch/incidentes-swarm",
+  "descricao": "Monitor que envia alertas do Docker Swarm para o sistema de incidentes.",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

@@ -3,7 +3,6 @@ Funções compartilhadas entre generate_site.py e os scripts de bin/:
 
 - cadastro de pessoas (content/pessoas.csv)
 - reuniões (gravar e e-mail de convocação)
-- estagiários de uma tarefa (com a chave "ativo")
 - envio de e-mail de atribuição via msmtp (conta fflchsti@usp.br)
 - ajuda do Claude para redigir a descrição de uma issue
 """
@@ -361,31 +360,19 @@ def responsaveis_da_tarefa(task):
     return [r for r in resp if r and str(r).strip()]
 
 
-def estagiarios_da_tarefa(task, somente_ativos=True):
-    """
-    Estagiários de uma tarefa. Formato atual: [{"nome": "...", "ativo": true}].
-    Aceita também o formato legado (lista de strings, "Não Há").
-    """
-    est = task.get("estagiarios") or []
-    if isinstance(est, (str, dict)):
-        est = [est]
-    nomes = []
-    for e in est:
-        if isinstance(e, dict):
-            nome, ativo = (e.get("nome") or "").strip(), e.get("ativo", True) is not False
-        else:
-            nome, ativo = str(e).strip(), True
-        if not nome or nome == "Não Há":
-            continue
-        if somente_ativos and not ativo:
-            continue
-        nomes.append(nome)
-    return nomes
+# "org/repo" citado num texto (título ou descrição de tarefa).
+PADRAO_REPO = re.compile(r"\b(fflch|uspdev)/([A-Za-z0-9_.-]+)", re.IGNORECASE)
 
 
-# ----------------------------------------------------------------------
-# Interação no terminal
-# ----------------------------------------------------------------------
+def github_da_tarefa(titulo):
+    """
+    Link do GitHub para o campo "github" da tarefa: tarefas cujo título começa com "org/repo"
+    (ex: "uspdev/laravel-usp-theme") são repositórios; as demais ficam com "".
+    """
+    m = PADRAO_REPO.match((titulo or "").strip())
+    return f"https://github.com/{m.group(1)}/{m.group(2).rstrip('.')}" if m else ""
+
+
 def perguntar_sim_nao(msg, padrao=False):
     sufixo = "[S/n]" if padrao else "[s/N]"
     resp = input(f"{msg} {sufixo} ").strip().lower()

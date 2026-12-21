@@ -151,7 +151,6 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
     <label class="form-label small mb-1" for="filtro-vinculo">Mostrar</label>
     <select class="form-select form-select-sm" id="filtro-vinculo">
         <option value="servidor">Funcionários</option>
-        <option value="estagiario">Estagiários</option>
         <option value="todos">Todos</option>
     </select>
 
@@ -178,7 +177,7 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
     var D = JSON.parse(document.getElementById("dados").textContent);
     var CHAVE = "acomp:mudancas:v1";
     var CHAVE_FILTRO = "acomp:filtro:v2";
-    var VINCULO = { servidor: "Funcionário(a)", estagiario: "Estagiário(a)" };
+    var VINCULO = { servidor: "Funcionário(a)" };
 
     var issuesBase = {};
     D.issues.forEach(function (i) { issuesBase[i.codigo] = i; });
@@ -561,8 +560,6 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
         var s = [];
         var velhas = r.c.atencao + r.c.parada;
         if (velhas) s.push(["p-critical", "⛔ " + velhas + " há mais de 90 dias"]);
-        if (D.media_peso && p.vinculo === "servidor" && p.peso >= 1.5 * D.media_peso)
-            s.push(["p-warning", "⚠ carga " + (p.peso / D.media_peso).toFixed(1) + "× a média"]);
         if (p.unicas >= 5) s.push(["p-warning", "⚠ único responsável em " + p.unicas + " tarefas"]);
         if (p.resolvidas90.length) s.push(["p-good", "✓ " + p.resolvidas90.length + " resolvida(s) em 90 dias"]);
         else if (r.abertas.length) s.push(["p-info", "nenhuma resolvida em 90 dias"]);
@@ -576,7 +573,7 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
 
         var h = '<div class="cab"><h1>' + esc(p.nome) + '</h1><span class="sub">' + esc(VINCULO[p.vinculo] || "") + "</span></div>"
             + '<div class="numeros"><span><b>' + abertas.length + "</b> abertas</span><span><b>" + p.atividades.length
-            + "</b> tarefas</span><span>peso <b>" + p.peso + "</b> (média " + D.media_peso + ")</span></div>"
+            + "</b> tarefas</span></div>"
             + '<div class="chips">' + chips(p, r) + "</div>";
 
         h += barra(true) + formNova(p) + grade(abertas, false);
@@ -586,7 +583,7 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
             + '<table class="t mt-2"><tbody>' + p.atividades.map(function (a) {
                 return '<tr><td><a href="index.html#' + esc(a.codigo) + '">' + esc(a.titulo) + "</a>"
                     + (a.unico ? ' <span class="pill p-warning">único resp.</span>' : "") + '</td><td class="zero">' + esc(a.papel)
-                    + '</td><td class="num">peso ' + a.peso + "</td></tr>";
+                    + "</td></tr>";
             }).join("") + "</tbody></table></details>";
         h += '<details class="bloco"><summary>Resolvidas nos últimos 90 dias (' + p.resolvidas90.length + ")</summary>"
             + (p.resolvidas90.length ? '<ul class="mt-2">' + p.resolvidas90.map(function (i) {
@@ -809,7 +806,7 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
     });
 
     document.getElementById("filtro-vinculo").value =
-        ["servidor", "estagiario", "todos"].indexOf(lerStorage(CHAVE_FILTRO, "")) >= 0 ? lerStorage(CHAVE_FILTRO, "") : "servidor";
+        ["servidor", "todos"].indexOf(lerStorage(CHAVE_FILTRO, "")) >= 0 ? lerStorage(CHAVE_FILTRO, "") : "servidor";
     render(false);
 })();
 </script>

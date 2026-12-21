@@ -1,0 +1,9 @@
+{
+  "titulo": "fflch/fflch.github.io",
+  "github": "https://github.com/fflch/fflch.github.io",
+  "descricao": "Site de planejamento da TI da FFLCH (tiplanejamento.fflch.usp.br): gerador estático, tarefas, issues, reuniões e scripts.",
+  "responsaveis": [
+    "Thiago Gomes Veríssimo"
+  ],
+  "status": true
+}

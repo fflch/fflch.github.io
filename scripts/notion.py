@@ -56,18 +56,11 @@ def build_description_rich_text(data, task_id):
   """Monta a lista de objetos rich_text do Notion, aplicando link clicável na URL."""
   desc_clean = clean_latex_text(data.get("descricao", ""))
   responsaveis = ", ".join(data.get("responsaveis", []))
-  estagiarios = ", ".join(
-    e.get("nome", "") if isinstance(e, dict) else e
-    for e in data.get("estagiarios", [])
-    if (e.get("ativo", True) if isinstance(e, dict) else e != "Não Há")
-  )
 
   parts = [desc_clean]
 
   if responsaveis:
     parts.append(f"\n\nResponsáveis: {responsaveis}")
-  if estagiarios:
-    parts.append(f"Estagiários: {estagiarios}")
 
   text_content = "\n".join(parts).strip()[:1900]
 

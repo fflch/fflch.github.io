@@ -1,10 +1,9 @@
 {
-  "peso": 2,
   "titulo": "webform_captcha_mandatory no drupal.org",
-  "estagiarios": [],
+  "github": "",
   "descricao": "O módulo webform-captcha-mandatory garante a obrigatoriedade do uso de CAPTCHA em formulários Webform do Drupal, com o objetivo de mitigar spam e submissões automatizadas. As atividades constantes relacionadas a esta responsabilidade são: \\bigskip\\begin{itemize} \\item Atualização de compatibilidade com o módulo Webform; \\item Adequação a novas versões do Drupal; \\item Monitoramento de falhas na validação de CAPTCHA; \\end{itemize}",
   "responsaveis": [
-    "Augusto César Freire Santiago"
+    "Mônica Colacique"
   ],
   "status": true
 }

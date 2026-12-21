@@ -39,9 +39,10 @@ Ou seja, **um push na main publica o site**. Só faça commit ou push quando eu 
 ## Modelo de dados (`content/`)
 
 - **Tarefas** (`tasks/<codigo>.json`): o código é `<sigla><nnn>` (ex: `dev040`). A sigla vem de `siglas.csv`.
-  - Campos: `titulo`, `descricao`, `responsaveis` (lista), `estagiarios` (`[{"nome","ativo"}]`), `peso`, `status`.
+  - Campos: `titulo`, `descricao`, `responsaveis` (lista), `status`. Não há estagiários nem peso.
+  - `github`: link do repositório (`https://github.com/<org>/<repo>`) quando o título é um `org/repo` (fflch ou uspdev), senão `""`. Use `github_da_tarefa(titulo)`. A home filtra as tarefas por esse campo.
   - `status: true` significa tarefa ativa. As inativas ficam fora do site.
-  - Formatos legados também são aceitos: `responsavel` como string e estagiários como lista de strings ou "Não Há". Use os helpers `responsaveis_da_tarefa` e `estagiarios_da_tarefa`.
+  - O formato legado `responsavel` (string) também é aceito. Use o helper `responsaveis_da_tarefa`.
   - A `descricao` usa um LaTeX simplificado (`\bigskip`, `\textbf{}`, `itemize`, `\url{}`), convertido por `latex_to_html`.
   - Se a `descricao` for `"<codigo>.html"`, o texto fica no arquivo `tasks/<codigo>.html` (ver `descricao_da_tarefa`).
 - **Issues** (`issues/<tarefa>-<n>.json`): campos `numero` (o #N global e sequencial, o único identificador público), `status` (true = aberta), `descricao`, `data` (dd/mm/aaaa), `responsavel`, `data_fechamento` e `comentarios` (`[{"data","texto"}]`).

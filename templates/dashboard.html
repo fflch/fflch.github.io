@@ -45,6 +45,11 @@ a { color: var(--series-1); }
 h1 { font-size: 1.8rem; }
 h2 { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: .25rem; }
 .sub { color: var(--text-secondary); font-size: .9rem; margin-bottom: 1rem; }
+.glossario { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px 24px; padding: 12px 16px; margin-bottom: 1.25rem;
+             border: 1px solid var(--border); border-left: 4px solid var(--accent, #2a78d6); border-radius: 10px; font-size: .88rem; color: var(--text-secondary); }
+.glossario .termo { display: block; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.glossario .t-aberta { color: var(--series-1); }
+.glossario .t-resolvida { color: var(--series-2); }
 
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
@@ -81,7 +86,7 @@ table.dash th[data-sort]:hover { color: var(--text-primary); }
 table.dash th.asc::after { content: " ▲"; font-size: .7em; }
 table.dash th.desc::after { content: " ▼"; font-size: .7em; }
 table.dash td.nome { white-space: nowrap; }
-table.dash td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.dash th.num, table.dash td.num { text-align: right; font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; padding-left: 24px; }
 table.dash tr:hover td { background: var(--surface-2); }
 .muted { color: var(--text-muted); }
 .scroll { overflow-x: auto; }
@@ -98,10 +103,17 @@ table.dash tr:hover td { background: var(--surface-2); }
 <div class="wrap">
 <p><a href="index.html">← Voltar ao planejamento</a> · <a href="issues-resolvidas.html">Issues resolvidas</a></p>
 <h1>Dashboard da TI-FFLCH</h1>
-<div class="sub">Atualizado em {{ data_hoje }}. Issues abertas contam apenas atividades ativas; resolvidas incluem todo o histórico.</div>
+<div class="sub">Atualizado em {{ data_hoje }}. Issues abertas contam só as das tarefas ativas; as resolvidas incluem todo o histórico.</div>
+
+<div class="glossario">
+    <div><span class="termo">📋 Tarefa</span> responsabilidade contínua da equipe, com um ou mais responsáveis
+        (ex.: <em>uspdev/chamados</em>, <em>Camada 1</em>). Não "termina": é o que cada pessoa mantém.</div>
+    <div><span class="termo">🎫 Issue <span class="muted">(#N)</span></span> demanda pontual dentro de uma tarefa, com começo e fim
+        (ex.: <em>#91 Possibilidade de trocar chamado de fila</em>). Fica <b class="t-aberta">aberta</b> enquanto pendente e vira <b class="t-resolvida">resolvida</b> quando é fechada.</div>
+</div>
 
 <div class="kpis">
-    <div class="kpi"><div class="v">{{ kpis.atividades }}</div><div class="l">Atividades ativas</div></div>
+    <div class="kpi"><div class="v">{{ kpis.atividades }}</div><div class="l">Tarefas ativas</div></div>
     <div class="kpi"><div class="v">{{ kpis.abertas }}</div><div class="l">Issues abertas</div>
         <div class="n">{{ kpis.nao_atribuidas }} sem responsável</div></div>
     <div class="kpi"><div class="v">{{ kpis.resolvidas }}</div><div class="l">Issues resolvidas</div>
@@ -133,44 +145,33 @@ table.dash tr:hover td { background: var(--surface-2); }
 <h2>Por pessoa</h2>
 <div class="sub">Clique nos cabeçalhos para ordenar. Tempo de resolução = data de fechamento − data de abertura (só issues com as duas datas).</div>
 <div class="filters">
-    <label>Vínculo:
-        <select id="filtro-vinculo">
-            <option value="">Todos</option>
-            <option>Servidor(a)</option>
-            <option>Estagiário(a)</option>
-        </select>
-    </label>
-    <div class="legend" style="margin:0"><span><i class="c1"></i>Abertas</span><span><i class="c2"></i>Resolvidas</span></div>
+    <div class="legend" style="margin:0"><span><i class="c1"></i>Issues abertas</span><span><i class="c2"></i>Issues resolvidas</span></div>
 </div>
 <div class="scroll">
 <table class="dash sortable" id="tabela-pessoas">
 <thead>
 <tr>
     <th data-sort="text">Pessoa</th>
-    <th data-sort="text">Vínculo</th>
-    <th data-sort="num" class="num">Atividades</th>
-    <th data-sort="num" class="num">Peso</th>
-    <th data-sort="num" class="num">Abertas</th>
-    <th data-sort="num" class="num">Resolvidas</th>
-    <th>Issues</th>
-    <th data-sort="num" class="num">% resolvidas</th>
-    <th data-sort="num" class="num">Tempo médio (dias)</th>
-    <th data-sort="num" class="num">Mediana (dias)</th>
-    <th data-sort="num" class="num">Aberta mais antiga (dias)</th>
+    <th data-sort="num" class="num" title="Tarefas ativas em que a pessoa é responsável">Tarefas</th>
+    <th data-sort="num" class="num" title="Issues abertas atribuídas à pessoa">Issues abertas</th>
+    <th data-sort="num" class="num" title="Issues resolvidas atribuídas à pessoa">Issues resolvidas</th>
+    <th>Issues: abertas × resolvidas</th>
+    <th data-sort="num" class="num">% issues resolvidas</th>
+    <th data-sort="num" class="num">Dias p/ resolver (média)</th>
+    <th data-sort="num" class="num">Dias p/ resolver (mediana)</th>
+    <th data-sort="num" class="num">Issue aberta mais antiga (dias)</th>
 </tr>
 </thead>
 <tbody>
 {% for p in por_pessoa %}
-<tr data-vinculo="{{ p.vinculo }}">
+<tr>
     <td class="nome">{{ p.nome }}</td>
-    <td class="muted">{{ p.vinculo }}</td>
-    <td class="num" data-v="{{ p.atividades + p.atividades_estagio }}">{{ p.atividades }}{% if p.atividades_estagio %} <span class="muted">+{{ p.atividades_estagio }} est.</span>{% endif %}</td>
-    <td class="num">{{ p.peso }}</td>
+    <td class="num">{{ p.atividades }}</td>
     <td class="num">{{ p.abertas }}</td>
     <td class="num">{{ p.resolvidas }}</td>
     <td>
         {% if p.total_issues %}
-        <div class="hbar tip-target" data-tip="{{ p.nome }}&#10;Abertas: {{ p.abertas }}&#10;Resolvidas: {{ p.resolvidas }}">
+        <div class="hbar tip-target" data-tip="{{ p.nome }}&#10;Issues abertas: {{ p.abertas }}&#10;Issues resolvidas: {{ p.resolvidas }}">
             {% if p.abertas %}<span class="c1" style="width: {{ p.pct_abertas }}%"></span>{% endif %}
             {% if p.resolvidas %}<span class="c2" style="width: {{ p.pct_resolvidas }}%"></span>{% endif %}
         </div>
@@ -187,16 +188,17 @@ table.dash tr:hover td { background: var(--surface-2); }
 </div>
 
 <h2>Por área</h2>
-<div class="legend"><span><i class="c1"></i>Abertas</span><span><i class="c2"></i>Resolvidas</span></div>
+<div class="sub">Cada área agrupa várias tarefas. As issues contadas são as dessas tarefas.</div>
+<div class="legend"><span><i class="c1"></i>Issues abertas</span><span><i class="c2"></i>Issues resolvidas</span></div>
 <div class="scroll">
 <table class="dash sortable">
 <thead>
 <tr>
     <th data-sort="text">Área</th>
-    <th data-sort="num" class="num">Atividades ativas</th>
-    <th data-sort="num" class="num">Abertas</th>
-    <th data-sort="num" class="num">Resolvidas</th>
-    <th>Issues</th>
+    <th data-sort="num" class="num" title="Tarefas ativas da área">Tarefas ativas</th>
+    <th data-sort="num" class="num" title="Issues abertas nas tarefas da área">Issues abertas</th>
+    <th data-sort="num" class="num" title="Issues resolvidas nas tarefas da área">Issues resolvidas</th>
+    <th>Issues: abertas × resolvidas</th>
 </tr>
 </thead>
 <tbody>
@@ -208,7 +210,7 @@ table.dash tr:hover td { background: var(--surface-2); }
     <td class="num">{{ a.resolvidas }}</td>
     <td>
         {% if a.abertas or a.resolvidas %}
-        <div class="hbar tip-target" data-tip="{{ a.significado or a.prefixo }}&#10;Abertas: {{ a.abertas }}&#10;Resolvidas: {{ a.resolvidas }}">
+        <div class="hbar tip-target" data-tip="{{ a.significado or a.prefixo }}&#10;Issues abertas: {{ a.abertas }}&#10;Issues resolvidas: {{ a.resolvidas }}">
             {% if a.abertas %}<span class="c1" style="width: {{ a.pct_abertas }}%"></span>{% endif %}
             {% if a.resolvidas %}<span class="c2" style="width: {{ a.pct_resolvidas }}%"></span>{% endif %}
         </div>
@@ -265,12 +267,5 @@ document.querySelectorAll('table.sortable').forEach(function (table) {
     });
 });
 
-// Filtro por vínculo
-document.getElementById('filtro-vinculo').addEventListener('change', function (e) {
-    var v = e.target.value;
-    document.querySelectorAll('#tabela-pessoas tbody tr').forEach(function (tr) {
-        tr.style.display = !v || tr.dataset.vinculo === v ? '' : 'none';
-    });
-});
 </script>
 {% endblock %}

@@ -1,7 +1,13 @@
 {
   "numero": 63,
   "status": true,
-  "descricao": "Implementação do fluxo de requisição de dados (reunião com Rosângela)",
+  "descricao": "Marcar reunião com Cris, Nelson, Luciana e Rosângela para falar do portal de dados: precisamos dele ou só precisamos responder às consultas de dados solicitadas?",
   "data": "14/10/2026",
-  "responsavel": "Mônica Colacique"
+  "responsavel": "Mônica Colacique",
+  "comentarios": [
+    {
+      "data": "20/12/2026",
+      "texto": "Descrição atualizada. Anterior: Implementação do fluxo de requisição de dados (reunião com Rosângela)"
+    }
+  ]
 }

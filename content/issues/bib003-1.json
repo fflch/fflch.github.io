@@ -1,7 +1,8 @@
 {
   "numero": 57,
-  "status": true,
+  "status": false,
   "descricao": "Usuário local não está funcionando.",
   "data": "14/10/2026",
-  "responsavel": "Ricardo Fontoura"
+  "responsavel": "Thiago Gomes Veríssimo",
+  "data_fechamento": "20/12/2026"
 }
