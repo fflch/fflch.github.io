@@ -211,6 +211,7 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
 
     <div class="d-flex gap-2 mt-3">
         <button type="button" class="btn btn-primary" id="btn-baixar">⬇ Baixar reunião</button>
+        <button type="button" class="btn btn-outline-primary" id="btn-email">✉ Enviar por e-mail</button>
         <button type="button" class="btn btn-outline-secondary" id="btn-fechar">Cancelar</button>
     </div>
 </div>
@@ -251,9 +252,10 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
     <label class="form-label small mb-0" for="c-motivo">Motivo (opcional)</label>
     <input class="form-control mb-2" id="c-motivo">
     <label class="small"><input type="checkbox" id="c-email" checked> Avisar os participantes por e-mail</label>
-    <div class="small text-muted mt-1">Baixa um arquivo para aplicar com <code>python3 bin/aplicar_mudancas.py</code>.</div>
+    <div class="small text-muted mt-1">Baixa um arquivo (ou envia por e-mail, no celular) para aplicar com <code>python3 bin/aplicar_mudancas.py</code>.</div>
     <div class="d-flex gap-2 mt-3 justify-content-end">
         <button type="button" class="btn btn-sm btn-outline-secondary" data-c="fechar">Voltar</button>
+        <button type="button" class="btn btn-sm btn-outline-danger" data-c="email">✉ Enviar por e-mail</button>
         <button type="button" class="btn btn-sm btn-danger" data-c="baixar">⬇ Baixar cancelamento</button>
     </div>
 </dialog>
@@ -262,6 +264,7 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
 {% endblock %}
 
 {% block extra_scripts %}
+<script src="assets/js/enviar-email.js?v={{ build_id }}"></script>
 <script>
 (function () {
     var D = JSON.parse(document.getElementById("dados").textContent);
@@ -460,25 +463,47 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
     });
     $("btn-fechar").addEventListener("click", function () { $("form-nova").hidden = true; });
 
-    $("btn-baixar").addEventListener("click", function () {
+    // arquivo da reunião (nova ou editada) a partir do formulário; null se faltar algo
+    function montarReuniao() {
         var titulo = $("f-titulo").value.trim(), data = $("f-data").value, part = participantes();
-        if (!titulo) { toast("Informe o título"); $("f-titulo").focus(); return; }
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) { toast("Informe a data"); $("f-data").focus(); return; }
-        if (!part.length) { toast("Escolha ao menos um participante"); return; }
+        if (!titulo) { toast("Informe o título"); $("f-titulo").focus(); return null; }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) { toast("Informe a data"); $("f-data").focus(); return null; }
+        if (!part.length) { toast("Escolha ao menos um participante"); return null; }
         var obj = {
             tipo: editando ? "reuniao-editar" : "reuniao-nova", versao: 1, gerado_em: new Date().toISOString(),
             enviar_email: $("f-email").checked,
             reuniao: { titulo: titulo, data: data, horario: $("f-horario").value.trim(),
                        participantes: part, issues: escolhidas.slice(), texto: $("f-texto").value.trim() }
         };
+        var nome;
         if (editando) {
             obj.arquivo = editando;
             obj.versao_base = D.agendadas[editando].atualizada_em || "";
-            baixar("mudancas-reuniao-editar-" + editando.replace(/\.json$/, "") + "-" + carimbo() + ".json", obj);
+            nome = "mudancas-reuniao-editar-" + editando.replace(/\.json$/, "") + "-" + carimbo() + ".json";
         } else {
-            baixar("mudancas-reuniao-" + data + "-" + carimbo() + ".json", obj);
+            nome = "mudancas-reuniao-" + data + "-" + carimbo() + ".json";
         }
-        toast("Arquivo baixado. Rode python3 bin/aplicar_mudancas.py para gravar" + (obj.enviar_email ? " e enviar o e-mail." : "."));
+        var r = obj.reuniao, dataBr = data.split("-").reverse().join("/");
+        var linhas = [
+            "• " + (editando ? "Alteração da reunião" : "Nova reunião") + ": " + r.titulo,
+            "• Data: " + dataBr + (r.horario ? " · " + r.horario : ""),
+            "• Participantes: " + r.participantes.join(", "),
+            "• Issues na pauta: " + (r.issues.length ? r.issues.map(function (c) { var i = issuePorCodigo(c); return i && i.numero ? "#" + i.numero : c; }).join(", ") : "nenhuma"),
+            "• E-mail aos participantes: " + (obj.enviar_email ? "sim" : "não"),
+        ];
+        return { nome: nome, obj: obj, linhas: linhas,
+                 assunto: (editando ? "Alteração de reunião" : "Nova reunião") + " (" + dataBr + ")" };
+    }
+
+    $("btn-baixar").addEventListener("click", function () {
+        var arq = montarReuniao();
+        if (!arq) return;
+        baixar(arq.nome, arq.obj);
+        toast("Arquivo baixado. Rode python3 bin/aplicar_mudancas.py para gravar" + (arq.obj.enviar_email ? " e enviar o e-mail." : "."));
+    });
+    $("btn-email").addEventListener("click", function () {
+        var arq = montarReuniao();
+        if (arq && EmailMudancas.enviar(arq)) toast("Abrindo o e-mail com o arquivo da reunião.");
     });
 
     function abrirAlvo() {
@@ -502,11 +527,24 @@ dialog#cancelar::backdrop { background: rgba(0, 0, 0, .45); }
     dlg.addEventListener("click", function (e) {
         var c = e.target.dataset && e.target.dataset.c;
         if (e.target === dlg || c === "fechar") { dlg.close(); return; }
-        if (c !== "baixar" || !alvo) return;
-        baixar("mudancas-reuniao-cancelar-" + alvo.replace(/\.json$/, "") + "-" + carimbo() + ".json", {
+        if ((c !== "baixar" && c !== "email") || !alvo) return;
+        var nome = "mudancas-reuniao-cancelar-" + alvo.replace(/\.json$/, "") + "-" + carimbo() + ".json";
+        var obj = {
             tipo: "reuniao-cancelar", versao: 1, gerado_em: new Date().toISOString(),
             arquivo: alvo, motivo: $("c-motivo").value.trim(), enviar_email: $("c-email").checked
-        });
+        };
+        if (c === "email") {
+            var ok = EmailMudancas.enviar({ assunto: "Cancelamento de reunião", nome: nome, obj: obj, linhas: [
+                "• Cancelar: " + $("c-titulo").textContent,
+                "• Motivo: " + (obj.motivo || "não informado"),
+                "• Avisar os participantes por e-mail: " + (obj.enviar_email ? "sim" : "não"),
+            ] });
+            if (!ok) return;
+            dlg.close();
+            toast("Abrindo o e-mail com o cancelamento.");
+            return;
+        }
+        baixar(nome, obj);
         dlg.close();
         toast("Arquivo baixado. Rode python3 bin/aplicar_mudancas.py para cancelar" + ($("c-email").checked ? " e avisar por e-mail." : "."));
     });

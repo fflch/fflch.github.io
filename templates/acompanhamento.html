@@ -53,6 +53,8 @@ nav.lateral .cont.mudou::before { content: "● "; color: var(--change-border); 
 .painel-mudancas { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
 .painel-mudancas .btn { width: 100%; }
 .painel-mudancas .status { font-size: .8rem; color: var(--text-secondary); margin-bottom: 6px; }
+.painel-mudancas .destino-email { font-size: .75rem; color: var(--text-secondary); margin: -2px 0 6px; text-align: center; overflow-wrap: anywhere; }
+.painel-mudancas .destino-email a { cursor: pointer; }
 main { padding: 28px 32px; max-width: 1200px; }
 .sub { color: var(--text-secondary); font-size: .9rem; }
 
@@ -145,6 +147,8 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
     <div class="painel-mudancas">
         <div class="status" id="status-mudancas"></div>
         <button type="button" class="btn btn-sm btn-primary mb-1" id="btn-baixar"></button>
+        <button type="button" class="btn btn-sm btn-outline-primary mb-1" id="btn-email"></button>
+        <div class="destino-email" id="destino-email"></div>
         <button type="button" class="btn btn-sm btn-outline-danger" id="btn-limpar">Limpar mudanças</button>
     </div>
 
@@ -171,6 +175,7 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
 {% endblock %}
 
 {% block extra_scripts %}
+<script src="assets/js/enviar-email.js?v={{ build_id }}"></script>
 <script>
 (function () {
     "use strict";
@@ -606,6 +611,12 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
         btn.textContent = n ? "⬇ Baixar mudanças (" + n + ")" : "Sem mudanças para baixar";
         btn.className = "btn btn-sm mb-1 " + (n ? "btn-primary" : "btn-outline-secondary");
         document.getElementById("btn-limpar").disabled = !n;
+        var be = document.getElementById("btn-email");
+        be.disabled = !n;
+        be.textContent = n ? "✉ Enviar por e-mail (" + n + ")" : "✉ Enviar por e-mail";
+        var dest = window.EmailMudancas ? EmailMudancas.destino() : "";
+        document.getElementById("destino-email").innerHTML = n && dest
+            ? "para " + esc(dest) + ' · <a data-trocar-email="1">trocar</a>' : "";
         document.getElementById("status-mudancas").textContent = n
             ? n + " mudança(s) salvas neste navegador" : "Nenhuma mudança pendente";
 
@@ -772,21 +783,66 @@ details.bloco > summary { cursor: pointer; color: var(--text-secondary); }
         render(false);
     });
 
-    document.getElementById("btn-baixar").addEventListener("click", function () {
+    function dois(n) { return String(n).padStart(2, "0"); }
+
+    // o arquivo que o bin/aplicar_mudancas.py lê (baixado ou colado do e-mail)
+    function montarArquivo() {
         var lista = Object.keys(mudancas).sort().map(function (cod) {
             var m = mudancas[cod];
             return m.nova ? { issue: null, nova: true, depois: m.depois, em: m.em }
                           : { issue: cod, antes: m.antes, depois: m.depois, em: m.em };
         });
         var agora = new Date();
-        var obj = { tipo: "mudancas-acompanhamento", versao: 1, gerado_em: agora.toISOString(), mudancas: lista };
-        var blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+        return {
+            agora: agora,
+            nome: "mudancas-" + D.hoje + "-" + dois(agora.getHours()) + dois(agora.getMinutes()) + dois(agora.getSeconds()) + ".json",
+            obj: { tipo: "mudancas-acompanhamento", versao: 1, gerado_em: agora.toISOString(), mudancas: lista },
+        };
+    }
+
+    document.getElementById("btn-baixar").addEventListener("click", function () {
+        var arq = montarArquivo();
+        var blob = new Blob([JSON.stringify(arq.obj, null, 2)], { type: "application/json" });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "mudancas-" + D.hoje + "-" + String(agora.getHours()).padStart(2, "0") + String(agora.getMinutes()).padStart(2, "0") + ".json";
+        a.download = arq.nome;
         a.click();
         URL.revokeObjectURL(a.href);
         toast("Arquivo baixado. As mudanças continuam aqui até você aplicar ou limpar.");
+    });
+
+    // ---------------- envio por e-mail (assets/js/enviar-email.js) ----------------
+    // uma linha legível por mudança, para conferir o e-mail antes de aplicar
+    function resumoMudanca(cod) {
+        var m = mudancas[cod], d = m.depois || {}, partes = [];
+        if (m.nova) return "• Nova issue em " + tituloTarefa(d.tarefa) + ": " + (d.descricao || "") + (d.responsavel ? " (→ " + d.responsavel + ")" : "");
+        var rot = (issuesBase[cod] && issuesBase[cod].numero) ? "#" + issuesBase[cod].numero : cod;
+        if (d.fechar) partes.push("fechar");
+        if (d.responsavel !== undefined) partes.push("responsável → " + (d.responsavel || "ninguém"));
+        if (d.tarefa !== undefined) partes.push("tarefa → " + tituloTarefa(d.tarefa));
+        if (d.descricao !== undefined) partes.push("nova descrição: " + d.descricao);
+        (d.comentarios || []).forEach(function (t) { partes.push("comentário: " + t); });
+        Object.keys(d).forEach(function (k) {
+            if (["fechar", "responsavel", "tarefa", "descricao", "comentarios"].indexOf(k) < 0) partes.push(k + " → " + JSON.stringify(d[k]));
+        });
+        return "• " + rot + ": " + partes.join("; ");
+    }
+
+    document.getElementById("btn-email").addEventListener("click", function () {
+        var n = totalMudancas();
+        if (!n) return;
+        var arq = montarArquivo();
+        if (EmailMudancas.enviar({ assunto: "Mudanças do acompanhamento: " + n, nome: arq.nome, obj: arq.obj,
+                                   linhas: Object.keys(mudancas).sort().map(resumoMudanca) })) {
+            toast("Abrindo o e-mail. As mudanças continuam aqui até você aplicar ou limpar.");
+            renderLateral();
+        }
+    });
+
+    document.getElementById("destino-email").addEventListener("click", function (e) {
+        if (!e.target.closest("[data-trocar-email]")) return;
+        EmailMudancas.trocarDestino();
+        renderLateral();
     });
 
     document.getElementById("btn-limpar").addEventListener("click", function () {

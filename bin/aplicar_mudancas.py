@@ -63,8 +63,19 @@ DOWNLOADS = os.path.expanduser("~/Downloads")
 
 
 def carregar(caminho):
+    """
+    Lê o JSON. Aceita também o texto colado do e-mail "Enviar por e-mail" do acompanhamento:
+    o JSON fica entre a primeira "{" e a última "}" (resumo e linhas ===== são ignorados).
+    """
     with open(caminho, encoding="utf-8") as f:
-        return json.load(f)
+        texto = f.read()
+    try:
+        return json.loads(texto)
+    except json.JSONDecodeError:
+        ini, fim = texto.find("{"), texto.rfind("}")
+        if ini < 0 or fim < ini:
+            raise
+        return json.loads(texto[ini:fim + 1])
 
 
 def salvar(caminho, data):
