@@ -1,6 +1,7 @@
 {
   "titulo": "fflch/fixfflch",
   "github": "https://github.com/fflch/fixfflch",
+  "dominios": [],
   "descricao": "Módulo Drupal fflch/fixfflch, com correções usadas nos sites da FFLCH.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

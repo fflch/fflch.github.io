@@ -1,6 +1,7 @@
 {
   "titulo": "uspdev/uspdev.github.io",
   "github": "https://github.com/uspdev/uspdev.github.io",
+  "dominios": [],
   "descricao": "Site do grupo de desenvolvedores da USP.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

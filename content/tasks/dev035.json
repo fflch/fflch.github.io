@@ -2,6 +2,9 @@
   "status": true,
   "titulo": "fflch/controleportarias",
   "github": "https://github.com/fflch/controleportarias",
+  "dominios": [
+    "controleportarias.fflch.usp.br"
+  ],
   "responsaveis": [
     "Ricardo Fontoura"
   ],

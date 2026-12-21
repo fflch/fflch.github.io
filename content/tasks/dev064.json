@@ -1,6 +1,7 @@
 {
   "titulo": "uspdev/dockerfiles",
   "github": "https://github.com/uspdev/dockerfiles",
+  "dominios": [],
   "descricao": "Dockerfiles para construir as imagens Docker usadas pelo grupo.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

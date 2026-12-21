@@ -157,6 +157,9 @@ body {
 .dlg-titulo { font-size: 1.4rem; font-weight: 700; margin: 0 0 10px; padding-right: 40px; overflow-wrap: anywhere; }
 .dlg-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--borda); font-size: .9rem; }
 .dlg-meta a { text-decoration: none; font-weight: 600; }
+.sistema-links { background: #eef5ff; border-left: 3px solid #0d6efd; padding: 8px 12px; border-radius: 4px; }
+.sistema-links a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sistema-links a:hover { text-decoration: underline; }
 .dlg-meta a:hover { text-decoration: underline; }
 .dlg-sub { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; margin: 20px 0 10px; padding-top: 14px; border-top: 1px solid var(--borda); }
 .issue-item { font-size: .9rem; color: #333; padding: 8px 12px; margin-bottom: 8px; background: #faf9f6; border: 1px solid #eeede8; border-radius: 8px; }

@@ -1,6 +1,7 @@
 {
   "titulo": "uspdev/senhaunica-faker",
   "github": "https://github.com/uspdev/senhaunica-faker",
+  "dominios": [],
   "descricao": "Implementação mínima das respostas OAuth da Senha Única, para desenvolvimento e testes.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-20T23:02:54-03:00",
+  "gerado_em": "2026-12-21T11:54:49-03:00",
   "repos": [
     {
       "org": "fflch",
@@ -295,7 +295,7 @@
       "org": "fflch",
       "nome": "fflch/ansible-role-proaluno",
       "url": "https://github.com/fflch/ansible-role-proaluno",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "master",
       "ultimo_commit": "2025-10-01T14:34:13Z",
@@ -313,16 +313,7 @@
           15
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "pro013",
-          "titulo": "fflch/ansible-role-proaluno",
-          "ativa": true,
-          "responsaveis": [
-            "Mônica Colacique"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "fflch",
@@ -1274,14 +1265,6 @@
           "responsaveis": [
             "Mônica Colacique"
           ]
-        },
-        {
-          "codigo": "wpr002",
-          "titulo": "fflch/wp-fflch-theme",
-          "ativa": true,
-          "responsaveis": [
-            "Mônica Colacique"
-          ]
         }
       ]
     },
@@ -1292,7 +1275,7 @@
       "situacao": "publico",
       "privado": false,
       "branch": "main",
-      "ultimo_commit": "2026-12-13T00:58:46Z",
+      "ultimo_commit": "2026-12-21T04:47:15Z",
       "commiters": [
         [
           "pmarsceill",
@@ -1300,7 +1283,7 @@
         ],
         [
           "thiagogomesverissimo",
-          216
+          223
         ],
         [
           "SgtSilvio",
@@ -2152,7 +2135,7 @@
       "org": "fflch",
       "nome": "fflch/playbooks-proaluno-fflch",
       "url": "https://github.com/fflch/playbooks-proaluno-fflch",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2025-03-19T13:33:59Z",
@@ -2170,16 +2153,7 @@
           10
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "pro015",
-          "titulo": "fflch/playbooks-proaluno-fflch",
-          "ativa": true,
-          "responsaveis": [
-            "Mônica Colacique"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "fflch",
@@ -2234,6 +2208,39 @@
           "ativa": true,
           "responsaveis": [
             "Augusto César Freire Santiago"
+          ]
+        }
+      ]
+    },
+    {
+      "org": "fflch",
+      "nome": "fflch/proaluno",
+      "url": "https://github.com/fflch/proaluno",
+      "situacao": "publico",
+      "privado": false,
+      "branch": "main",
+      "ultimo_commit": "2026-12-21T02:19:04Z",
+      "commiters": [
+        [
+          "thiagogomesverissimo",
+          245
+        ],
+        [
+          "Potalej",
+          39
+        ],
+        [
+          "lima-emanuel",
+          15
+        ]
+      ],
+      "tarefas": [
+        {
+          "codigo": "pro018",
+          "titulo": "fflch/proaluno",
+          "ativa": true,
+          "responsaveis": [
+            "Mônica Colacique"
           ]
         }
       ]
@@ -2374,16 +2381,7 @@
           27
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "doc001",
-          "titulo": "Documentação Técnica",
-          "ativa": true,
-          "responsaveis": [
-            "Thiago Gomes Veríssimo"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "fflch",
@@ -2837,16 +2835,7 @@
           22
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "doc001",
-          "titulo": "Documentação Técnica",
-          "ativa": true,
-          "responsaveis": [
-            "Thiago Gomes Veríssimo"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "uspdev",
@@ -3192,7 +3181,7 @@
           "titulo": "uspdev/chamados",
           "ativa": true,
           "responsaveis": [
-            "Ricardo Fontoura"
+            "Thiago Gomes Veríssimo"
           ]
         }
       ]
@@ -4367,7 +4356,7 @@
       "org": "uspdev",
       "nome": "uspdev/playbooks-sandbox-proaluno",
       "url": "https://github.com/uspdev/playbooks-sandbox-proaluno",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2025-09-25T00:00:08Z",
@@ -4385,16 +4374,7 @@
           4
         ]
       ],
-      "tarefas": [
-        {
-          "codigo": "pro015",
-          "titulo": "fflch/playbooks-proaluno-fflch",
-          "ativa": true,
-          "responsaveis": [
-            "Mônica Colacique"
-          ]
-        }
-      ]
+      "tarefas": []
     },
     {
       "org": "uspdev",
@@ -4611,7 +4591,7 @@
       "org": "uspdev",
       "nome": "uspdev/replicado2mongodb",
       "url": "https://github.com/uspdev/replicado2mongodb",
-      "situacao": "publico",
+      "situacao": "arquivado",
       "privado": false,
       "branch": "main",
       "ultimo_commit": "2026-08-20T14:23:00Z",
@@ -4629,7 +4609,7 @@
         {
           "codigo": "bib017",
           "titulo": "uspdev/replicado2mongodb",
-          "ativa": true,
+          "ativa": false,
           "responsaveis": [
             "Mônica Colacique"
           ]

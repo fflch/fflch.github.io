@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/dashboard",
   "github": "https://github.com/fflch/dashboard",
+  "dominios": [
+    "dashboard.fflch.usp.br"
+  ],
   "descricao": "Painéis de acompanhamento da FFLCH.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

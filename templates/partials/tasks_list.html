@@ -19,6 +19,7 @@
                 <span class="tile-icones">
                     {% if task.pendencias %}<span class="pend-pill" title="{{ task.pendencias|length }} pendência(s) aberta(s)">{{ task.pendencias|length }}</span>{% endif %}
                     {% if task.tem_documentacao %}<a href="documentation/{{ task.codigo }}.html" target="_blank" rel="noopener" class="ic" title="Documentação">📘</a>{% endif %}
+                    {% if task.dominios %}<a href="https://{{ task.dominios[0] }}" target="_blank" rel="noopener" class="ic" title="Abrir {{ task.dominios|join(', ') }}">🌐</a>{% endif %}
                     {% if task.github %}<a href="{{ task.github }}" target="_blank" rel="noopener" class="ic ic-gh" title="Abrir {{ task.github }}"><svg aria-hidden="true"><use href="#ic-github"/></svg></a>{% endif %}
                 </span>
             </div>
@@ -35,6 +36,8 @@
                     {% if task.tem_documentacao %}<a href="documentation/{{ task.codigo }}.html" target="_blank" rel="noopener">📘 Documentação ↗</a>{% endif %}
                 </div>
                 <div class="descricao-tarefa">
+                {% if task.dominios %}<p class="sistema-links">🌐 {{ "Sistemas em produção" if task.dominios|length > 1 else "Sistema em produção" }}:
+                    {% for d in task.dominios %}<a href="https://{{ d }}" target="_blank" rel="noopener">{{ d }} ↗</a>{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
                 {{ task.descricao_html | safe }}
                 </div>
                 {% if task.pendencias %}

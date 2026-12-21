@@ -2,6 +2,7 @@
   "status": true,
   "titulo": "uspdev/starter-ng",
   "github": "https://github.com/uspdev/starter-ng",
+  "dominios": [],
   "responsaveis": [
     "Thiago Gomes Veríssimo"
   ],

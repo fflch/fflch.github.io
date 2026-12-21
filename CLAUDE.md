@@ -41,6 +41,7 @@ Ou seja, **um push na main publica o site**. Só faça commit ou push quando eu 
 - **Tarefas** (`tasks/<codigo>.json`): o código é `<sigla><nnn>` (ex: `dev040`). A sigla vem de `siglas.csv`.
   - Campos: `titulo`, `descricao`, `responsaveis` (lista), `status`. Não há estagiários nem peso.
   - `github`: link do repositório (`https://github.com/<org>/<repo>`) quando o título é um `org/repo` (fflch ou uspdev), senão `""`. Use `github_da_tarefa(titulo)`. A home filtra as tarefas por esse campo.
+  - `dominios`: só nas tarefas com `github`. Lista dos domínios em produção do sistema (ex: `["gembib.fflch.usp.br"]`, vários no fflch/minibib), tirada de `../traefik` (`laravel/apps/*.yml`, `stacks/`, `dynamic/`). `[]` quando não há deploy. O site mostra os links no topo da descrição da tarefa.
   - `status: true` significa tarefa ativa. As inativas ficam fora do site.
   - O formato legado `responsavel` (string) também é aceito. Use o helper `responsaveis_da_tarefa`.
   - A `descricao` usa um LaTeX simplificado (`\bigskip`, `\textbf{}`, `itemize`, `\url{}`), convertido por `latex_to_html`.

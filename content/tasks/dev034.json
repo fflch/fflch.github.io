@@ -2,6 +2,9 @@
   "status": true,
   "titulo": "fflch/wifi",
   "github": "https://github.com/fflch/wifi",
+  "dominios": [
+    "wifi.fflch.usp.br"
+  ],
   "responsaveis": [
     "Gilberto Vargas"
   ],

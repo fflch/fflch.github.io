@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/dns",
   "github": "https://github.com/fflch/dns",
+  "dominios": [
+    "dns.fflch.usp.br"
+  ],
   "descricao": "Sistema fflch/dns.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

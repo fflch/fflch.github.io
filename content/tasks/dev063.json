@@ -1,6 +1,7 @@
 {
   "titulo": "uspdev/cepe",
   "github": "https://github.com/uspdev/cepe",
+  "dominios": [],
   "descricao": "Sistema uspdev/cepe.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

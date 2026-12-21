@@ -1,6 +1,7 @@
 {
   "titulo": "fflch/ansible-cups",
   "github": "https://github.com/fflch/ansible-cups",
+  "dominios": [],
   "descricao": "O projeto fflch/ansible-cups faz o deploy do servidor de impressão CUPS. As atividades constantes relacionadas a este projeto são: \\bigskip\\begin{itemize} \\item Atualização da role para versões mais recentes do Ansible e do Debian; \\end{itemize}",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

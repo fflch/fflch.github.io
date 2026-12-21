@@ -1,6 +1,11 @@
 {
   "titulo": "fflch/staticpages",
   "github": "https://github.com/fflch/staticpages",
+  "dominios": [
+    "pages.fflch.usp.br",
+    "portal.fflch.usp.br",
+    "projetos.fflch.usp.br"
+  ],
   "descricao": "Páginas estáticas servidas por um container nginx: cada subpasta é um site independente.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

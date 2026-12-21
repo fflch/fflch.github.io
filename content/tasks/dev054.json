@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/macc",
   "github": "https://github.com/fflch/macc",
+  "dominios": [
+    "macc.fflch.usp.br"
+  ],
   "descricao": "MACC (Machado de Assis – Corpus & Catálogo): ferramenta para pesquisadores de tradução, literatura e linguística.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

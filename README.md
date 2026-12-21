@@ -20,6 +20,8 @@ Gestão de tarefas e issues (`bin/`):
     python3 bin/claude_housekeeping_github.py     # repos de fflch/uspdev (gh) → content/github.json (versionar!) → docs/github.html
     python3 bin/aplicar_mudancas.py        # aplica os "Baixar mudanças" pendentes de content/mudancas/ (controle em aplicadas.json)
     python3 bin/aplicar_mudancas_email.py  # idem, lendo os e-mails do "Enviar por e-mail" na INBOX do offlineimap (Maildir); apaga os aplicados
+    python3 bin/conferir_dominios.py       # lista os domínios do DNS (dns.fflch.usp.br/domains) que não estão em nenhuma tarefa (só conferência)
+    python3 bin/tarefas_laravel_sem_url.py # lista as tarefas de sistemas Laravel (composer.json via gh) sem o campo dominios (só conferência)
     python3 bin/create_meeting.py          # nova reunião: participantes, issues abertas, texto; pergunta se dispara o e-mail
     python3 bin/edit_meeting.py            # edita uma reunião agendada (título, data, horário, issues, participantes, texto)
     python3 bin/cancel_meeting.py          # cancela uma reunião agendada; pergunta se avisa por e-mail

@@ -1,6 +1,7 @@
 {
   "titulo": "fflch/cis",
   "github": "https://github.com/fflch/cis",
+  "dominios": [],
   "descricao": "Sistema do Consórcio de Informações Sociais (CIS).",
   "responsaveis": [
     "Mônica Colacique"

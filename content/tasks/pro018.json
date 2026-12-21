@@ -1,6 +1,7 @@
 {
   "titulo": "fflch/proaluno",
   "github": "https://github.com/fflch/proaluno",
+  "dominios": [],
   "descricao": "O projeto fflch/proaluno faz a configuração das máquinas das salas pró-aluno com Ansible. As atividades constantes relacionadas a este projeto são: \\bigskip\\begin{itemize} \\item Atualização para as versões mais recentes do Ansible e do Debian; \\item Instalação de programas solicitados por docentes e alunos; \\item Inserção das máquinas reais no inventário do Ansible e aplicação das configurações nelas; \\item Testes das mudanças antes de aplicar nas salas; \\end{itemize}",
   "responsaveis": [
     "Mônica Colacique"

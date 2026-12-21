@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/map",
   "github": "https://github.com/fflch/map",
+  "dominios": [
+    "map.fflch.usp.br"
+  ],
   "descricao": "M.A.P. – Mulheres na América Portuguesa: portal, catálogo e edições filológicas digitais do projeto.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

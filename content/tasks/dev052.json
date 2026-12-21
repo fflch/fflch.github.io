@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/incidentes",
   "github": "https://github.com/fflch/incidentes",
+  "dominios": [
+    "incidentes.fflch.usp.br"
+  ],
   "descricao": "Sistema de incidentes: recebe alertas dos monitores externos e atribui os responsáveis.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

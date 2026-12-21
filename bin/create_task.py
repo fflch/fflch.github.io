@@ -91,14 +91,13 @@ def main():
     titulo = input("Título: ").strip()
     responsaveis = escolher_pessoas("Responsáveis (servidores)", "servidor")
     descricao = input("\nDescrição (pode colar LaTeX): ").strip()
+    github = github_da_tarefa(titulo)
 
-    data = {
-        "status": True,
-        "titulo": titulo,
-        "github": github_da_tarefa(titulo),
-        "responsaveis": responsaveis,
-        "descricao": descricao
-    }
+    data = {"status": True, "titulo": titulo, "github": github}
+    if github:
+        data["dominios"] = input("Domínios em produção, separados por espaço"
+                                 " (ex: sites.fflch.usp.br; Enter = nenhum): ").split()
+    data.update({"responsaveis": responsaveis, "descricao": descricao})
 
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)

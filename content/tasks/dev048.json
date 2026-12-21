@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/discentes",
   "github": "https://github.com/fflch/discentes",
+  "dominios": [
+    "discentes.fflch.usp.br"
+  ],
   "descricao": "Portal em que alunos de pós-graduação e de iniciação científica da FFLCH criam a própria página.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

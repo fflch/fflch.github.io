@@ -658,8 +658,10 @@ def preparar_grupos_tarefas(tasks, issues):
                 "descricao_html": latex_to_html(descricao),
                 "tem_documentacao": converter_md_para_html(task["codigo"]),
                 "github": task.get("github", ""),
+                "dominios": task.get("dominios") or [],
                 "pendencias": pendencias_formatadas,
-                "busca": " ".join([task["codigo"], titulo, " ".join(responsaveis), resumo]),
+                "busca": " ".join([task["codigo"], titulo, " ".join(responsaveis), resumo,
+                                   " ".join(task.get("dominios") or [])]),
             })
 
         grupos_tarefas.append({

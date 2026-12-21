@@ -1,6 +1,7 @@
 {
   "titulo": "uspdev/ponto",
   "github": "https://github.com/uspdev/ponto",
+  "dominios": [],
   "descricao": "Sistema para controle de registro de ponto dos monitores da Pró-Aluno.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

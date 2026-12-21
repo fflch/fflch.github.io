@@ -1,6 +1,11 @@
 {
   "titulo": "fflch/traefik",
   "github": "https://github.com/fflch/traefik",
+  "dominios": [
+    "cdn.fflch.usp.br",
+    "versions.fflch.usp.br",
+    "fleet.fflch.usp.br"
+  ],
   "descricao": "Configuração do Traefik (proxy reverso) da FFLCH.",
   "responsaveis": [
     "Thiago Gomes Veríssimo"

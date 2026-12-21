@@ -1,6 +1,9 @@
 {
   "titulo": "fflch/moodle",
   "github": "https://github.com/fflch/moodle",
+  "dominios": [
+    "moodle.fflch.usp.br"
+  ],
   "descricao": "Moodle da FFLCH instalado com Composer: atualizações e manutenção. \\bigskip Esta tarefa consiste no suporte técnico, manutenção evolutiva e garantia de compatibilidade dos plugins Moodle utilizados nos ambientes da USP. As atividades constantes relacionadas a esta tarefa são: \\bigskip\\begin{itemize} \\item Atualização e adaptação dos plugins para novas versões do Moodle; \\item Correção de bugs e atendimento a issues reportadas por usuários; \\item Testes em ambiente de desenvolvimento antes da publicação em produção; \\item Ajustes de integração com replicado; \\item Revisão de código para garantir segurança e boas práticas de desenvolvimento; \\item Monitoramento de desempenho e impacto dos plugins no ambiente Moodle; \\item Documentação técnica das funcionalidades implementadas; \\end{itemize}",
   "responsaveis": [
     "Thiago Gomes Veríssimo"
