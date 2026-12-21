@@ -46,7 +46,7 @@ from fflch_common import (  # noqa: E402
     load_pessoas, email_de, enviar_email, perguntar_sim_nao, primeiro_nome, SITE_URL, aviso_comentarios,
     salvar_reuniao, oferecer_email_reuniao, data_reuniao_br, cancelar_reuniao,
     proximo_numero_issue, com_numero, rotulo_issue, diferencas_reuniao, atualizar_reuniao, CAMPOS_EDITAVEIS,
-    extrair_mudancas_do_texto,
+    extrair_mudancas_do_texto, carregar_issues,
 )
 
 
@@ -217,6 +217,15 @@ def aplicar_reuniao(arquivo):
     dados = {"titulo": (r.get("titulo") or "Reunião").strip(), "data": r["data"],
              "horario": (r.get("horario") or "").strip(), "participantes": participantes,
              "issues": issues, "texto": (r.get("texto") or "").strip()}
+    # mesma reunião enviada de novo (dois cliques em "Enviar", ou baixada e enviada): não duplica
+    if os.path.isdir(MEETINGS_DIR):
+        for f in sorted(os.listdir(MEETINGS_DIR)):
+            if f.endswith(".json"):
+                e = carregar(os.path.join(MEETINGS_DIR, f))
+                if (e.get("data"), (e.get("titulo") or "").strip(), (e.get("horario") or "").strip()) == \
+                        (dados["data"], dados["titulo"], dados["horario"]):
+                    print(f"ℹ A reunião {dados['titulo']} · {data_reuniao_br(dados['data'])} já existe ({f}) — nada a fazer.")
+                    return "nada"
     print(f"\nNova reunião: {dados['titulo']} · {data_reuniao_br(dados['data'])}"
           + (f" · {dados['horario']}" if dados["horario"] else ""))
     print(f"  Participantes ({len(participantes)}): {', '.join(participantes) or '-'}")
@@ -259,11 +268,18 @@ def aplicar_arquivo(caminho_arquivo):
 
     plano = []  # (codigo, caminho, issue, depois, em)
     novas = []  # (depois, em)
+    # o mesmo envio pode chegar mais de uma vez (dois cliques em "Enviar", ou um envio que repete as
+    # mudanças do anterior, porque a página só as esquece quando o site é atualizado): issue nova com a
+    # mesma descrição de uma existente e comentário com o mesmo texto já gravado não são aplicados de novo
+    existentes = {(d.get("descricao") or "").strip(): d for _, d in carregar_issues()}
     for m in arquivo.get("mudancas", []):
         if m.get("nova"):
             d = m.get("depois", {})
+            ja = existentes.get((d.get("descricao") or "").strip())
             if d.get("tarefa") not in tarefas_existentes or not (d.get("descricao") or "").strip():
                 print(f"⚠ Nova issue inválida (tarefa {d.get('tarefa')!r}) — ignorada.")
+            elif ja is not None:
+                print(f"ℹ Issue nova já criada antes ({rotulo_issue(ja)}: {curto(d['descricao'], 50)}) — ignorada.")
             else:
                 novas.append((d, m.get("em")))
             continue
@@ -292,6 +308,17 @@ def aplicar_arquivo(caminho_arquivo):
             elif campo in depois and depois[campo] == atual:
                 del depois[campo]
 
+        if depois.get("comentarios"):
+            gravados = {(c.get("texto") or "").strip() for c in issue.get("comentarios") or []}
+            novos = [t for t in depois["comentarios"] if t and t.strip() and t.strip() not in gravados]
+            if len(novos) < len(depois["comentarios"]):
+                print(f"ℹ Issue {rotulo_issue(issue)}: comentário(s) já gravado(s) antes — não repetidos.")
+            if novos:
+                depois["comentarios"] = novos
+            else:
+                del depois["comentarios"]
+        if depois.get("tarefa") and depois["tarefa"] == cod.rsplit("-", 1)[0]:
+            del depois["tarefa"]
         if depois.get("tarefa") and depois["tarefa"] not in tarefas_existentes:
             print(f"⚠ Issue {rotulo_issue(issue)}: a tarefa nova não existe — mudança de tarefa ignorada.")
             del depois["tarefa"]

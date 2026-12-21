@@ -1,0 +1,17 @@
+{
+  "tipo": "mudancas-acompanhamento",
+  "versao": 1,
+  "gerado_em": "2026-12-21T04:40:05.544Z",
+  "mudancas": [
+    {
+      "issue": null,
+      "nova": true,
+      "depois": {
+        "tarefa": "adm001",
+        "descricao": "Novo teste",
+        "responsavel": "Thiago Gomes Veríssimo"
+      },
+      "em": "2026-12-21"
+    }
+  ]
+}

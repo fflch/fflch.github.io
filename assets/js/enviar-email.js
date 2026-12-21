@@ -58,7 +58,10 @@
     }
 
     // opcoes: { assunto: "Mudanças do acompanhamento: 3", nome: "mudancas-....json", obj: {...}, linhas: ["• ...", ...] }
+    var ultimo = 0;
     function enviar(opcoes) {
+        // dois toques seguidos no botão abririam dois e-mails iguais (o script também ignora repetidos)
+        if (Date.now() - ultimo < 5000) return false;
         var destino = ler();
         if (!destino) { destino = pedirDestino(); if (destino === null) return false; }
         var a = new Date();
@@ -71,6 +74,7 @@
             + " (ou salve este e-mail como .json em ~/Downloads e rode python3 bin/aplicar_mudancas.py)."
             + " Não edite o bloco abaixo.\n\n"
             + bloco(opcoes.nome, opcoes.obj);
+        ultimo = Date.now();
         location.href = "mailto:" + encodeURIComponent(destino).replace(/%40/g, "@")
             + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
         return true;
