@@ -19,6 +19,7 @@ Gestão de tarefas e issues (`bin/`):
     python3 bin/claude_housekeeping_issues.py [prefixo]  # revisa as issues abertas uma a uma: fecha ou melhora o texto com o Claude
     python3 bin/claude_housekeeping_github.py     # repos de fflch/uspdev (gh) → content/github.json (versionar!) → docs/github.html
     python3 bin/aplicar_mudancas.py        # aplica os "Baixar mudanças" pendentes de content/mudancas/ (controle em aplicadas.json)
+    python3 bin/aplicar_mudancas_email.py  # idem, lendo os e-mails do "Enviar por e-mail" na INBOX do offlineimap (Maildir); apaga os aplicados
     python3 bin/create_meeting.py          # nova reunião: participantes, issues abertas, texto; pergunta se dispara o e-mail
     python3 bin/edit_meeting.py            # edita uma reunião agendada (título, data, horário, issues, participantes, texto)
     python3 bin/cancel_meeting.py          # cancela uma reunião agendada; pergunta se avisa por e-mail

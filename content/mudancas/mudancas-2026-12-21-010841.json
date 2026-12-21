@@ -1,0 +1,29 @@
+{
+  "tipo": "mudancas-acompanhamento",
+  "versao": 1,
+  "gerado_em": "2026-12-21T04:08:41.175Z",
+  "mudancas": [
+    {
+      "issue": "dru007-1",
+      "antes": {
+        "responsavel": "ThiagoGomes Veríssimo",
+        "descricao": "Criar opção para pessoas de fora da FFLCH seinscreverem no boletim. Porém temos que jogar o email na lista do mailmain,por questão dos limites de envio dogoogle",
+        "tarefa": "dru007"
+      },
+      "depois": {
+        "descricao": "Criar opção para pessoasexternas se inscreverem no boletim. Porém temos que jogar o email na listado mailmain, por questão dos limites de envio dogoogle"
+      },
+      "em": "2026-12-21"
+    },
+    {
+      "issue": null,
+      "nova": true,
+      "depois": {
+        "tarefa": "bib004",
+        "descricao": "Tetse",
+        "responsavel": "ThiagoGomes Veríssimo"
+      },
+      "em": "2026-12-21"
+    }
+  ]
+}
